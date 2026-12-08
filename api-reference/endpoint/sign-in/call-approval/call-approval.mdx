@@ -1,0 +1,19 @@
+---
+title: Phone Call Approval
+description: This endpoint initiates a Phone Call Approval request to the specified phone number.
+metaTitle: Phone Call Approval - OTPLESS
+openapi: api-reference/5f8281a7d0d3a9c9c825e85bfbd07cf800644be9b6eb032ec39856f8cae5de5d.json POST /auth/v1/initiate/voice_approval
+---
+
+<Expandable title="💡 What is Phone call Approval?">
+  In this request, the user receives an automated call on their specified phone number where they are prompted to either approve or reject a transaction. This feature allows for direct confirmation of user intent, enhancing security and ensuring that transactions are authorized by the user.
+</Expandable>
+
+<Expandable title="💡 How to verify an Phone Approval request?">
+  To verify a Phone Call Approval request, the `requestId` received during the initiation can be used with the Request Status API. This API checks the status of the user’s decision, confirming whether the transaction was approved or rejected. By passing the `requestId`, you can retrieve the current status and proceed based on the user’s confirmation.
+</Expandable>
+
+<Callout kind="info">
+  This API is accessible exclusively to users subscribed to the OTPless Pro plan.
+  Ensure you have an active [OTPless Pro Plan](https://otpless.com/dashboard/customer/connectors/OTPLESS_PRO) subscription to utilize this feature.
+</Callout>

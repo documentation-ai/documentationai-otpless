@@ -1,0 +1,21 @@
+---
+title: Send Magic link (Email)
+description: This endpoint initiates a Magic Link to be sent to the specified email address using the provided channels. It enables a smart authentication flow if multiple channels are specified in the request.
+metaTitle: Send Magic link (Email) - OTPLESS
+openapi: api-reference/d4201058c23b7ed6389c568bf8f040e244f1c14c81636f8afe8d78b7642efaa7.json POST /v1/initiate/magiclink
+---
+
+<Expandable title="💡 How to verify an Magic Link?">
+  In case of `Magic link`, extract the `code` parameter from the redirect URI and use the Verify Code API to authenticate the user.
+</Expandable>
+
+<Expandable title="💡 What's Redirect URI?">
+  It is the URL where the user will be redirected after clicking the magic link.
+  The Redirect URI serves as the endpoint for receiving the authentication code
+  upon successful authentication. [Know more](/knowledge-base/redirect-uri)
+</Expandable>
+
+<Callout kind="alert">
+  This API is accessible exclusively to users subscribed to the OTPless Pro plan.
+  Ensure you have an active [OTPless Pro Plan](https://otpless.com/dashboard/customer/connectors/OTPLESS_PRO) subscription to utilize this feature.
+</Callout>

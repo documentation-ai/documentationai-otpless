@@ -1,0 +1,27 @@
+---
+title: Check SNA status
+description: Check the status of a Silent Network Authentication (SNA) transaction. Use only with requestId from Initiate SNA.
+metaTitle: Check SNA status - OTPLESS
+openapi: api-reference/d49df708878fddcdbb2d90ebc8cd383b75a30c0574eb20c43ad7b11a4d767ad1.json GET /auth/v1/status
+---
+
+<Expandable title="When to call the Status API">
+  Call this endpoint with the **requestId** returned from [Initiate SNA](/api-reference/endpoint/sign-in/sna/initiate-sna) after the user has opened the verification link on their device. Poll until you receive a terminal status: `SUCCESS` or `FAILED`. The final authentication decision should always come from this API, not from the redirect alone.
+</Expandable>
+
+<Expandable title="Status values">
+  | Status | Type | Description |
+  | --- | --- | --- |
+  | `INIT` | string | Session created successfully. Awaiting device to open the link. |
+  | `PENDING` | string | Link opened on device. Telco handshake in progress. |
+  | `SUCCESS` | string | Phone number verified successfully. |
+  | `FAILED` | string | Verification failed. See error object for details. |
+</Expandable>
+
+<Expandable title="Polling guidance">
+  Start polling after the link is opened. Poll every 2–3 seconds. Stop when you receive `SUCCESS` or `FAILED`, or after your client-side timeout (e.g. 30–60 seconds). Do not poll aggressively.
+</Expandable>
+
+<Expandable title="networkDetail — client IP">
+  The top-level `ip`/`ipType`/`operator` (the client’s outside IP) are returned only when you pass the client IP in the [Initiate SNA](/api-reference/endpoint/sign-in/sna/initiate-sna) request (`remoteAddress`). Otherwise the top-level `ip` is omitted (`ipType` is `null`) and the IP seen during the flow appears under `continue`.
+</Expandable>

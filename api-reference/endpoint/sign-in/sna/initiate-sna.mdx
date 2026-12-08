@@ -1,0 +1,20 @@
+---
+title: Initiate SNA
+description: Generate the link to perform Silent Network Authentication (SNA) transaction.
+metaTitle: Initiate SNA - OTPLESS
+openapi: api-reference/d49df708878fddcdbb2d90ebc8cd383b75a30c0574eb20c43ad7b11a4d767ad1.json POST /auth/v1/initiate/sna
+---
+
+<Expandable title="Why must the link be opened on the user's device over mobile data?">
+  The `link` returned by Initiate SNA **must be opened from the user’s device using mobile data**. This is required so the telecom operator can perform SIM and network verification. If the link is opened from your backend, a server, a desktop browser, or Wi‑Fi, SNA verification may fail.
+</Expandable>
+
+<Expandable title="What to do after Initiate">
+  **If status = INIT:** Store the `requestId`, pass the `link` to the client app, open the `link` from the user’s device over mobile data, then call the [Status API](/api-reference/endpoint/sign-in/sna/status) with `requestId` to get the final result.
+
+  **If status = FAILED:** Do not open the link. Inspect the `error` object and show an appropriate message or fallback to another auth method.
+</Expandable>
+
+<Expandable title="Request rules (mcc/mnc)">
+  **mcc and mnc:** Either send both or omit both. If only one is sent, the request fails.
+</Expandable>

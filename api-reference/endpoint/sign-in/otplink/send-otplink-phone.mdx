@@ -1,0 +1,33 @@
+---
+title: Send OTP Link (Phone)
+description: This endpoint initiates an OTP link to be sent to the specified phone number using the provided channels.
+metaTitle: Send OTP Link (Phone) - OTPLESS
+openapi: api-reference/33a32930f63e34f0ec2fe6a297bd6e46e6890aae4f3c6e4336d24d953f63f0c8.json POST /v1/initiate/otplink
+---
+
+<Expandable title="💡 What is an OTP Link?">
+  An OTP link is a message that contains a one-time password (OTP) and a magic link, allowing the user to either enter the OTP manually or simply click the link for quick authentication.
+  It combines security and convenience in one message.
+</Expandable>
+
+<Expandable title="💡 How to verify an OTP Link?">
+  An OTP link can be verified in two ways:
+  If it’s an `OTP`, use the OTP entered by the user or auto-read in the application and validate it using the Verify OTP API.
+  If it’s a `Magic link`, extract the `code` parameter from the redirect URI and use the Verify Code API to authenticate the user.
+</Expandable>
+
+<Expandable title="💡 What's Redirect URI?">
+  It is the URL where the user will be redirected after clicking the magic link.
+  The Redirect URI serves as the endpoint for receiving the authentication code
+  upon successful authentication. [Know more](/knowledge-base/redirect-uri)
+</Expandable>
+
+<Callout kind="alert">
+  This API is accessible exclusively to users subscribed to the OTPless Pro plan.
+  Ensure you have an active [OTPless Pro Plan](https://otpless.com/dashboard/customer/connectors/OTPLESS_PRO) subscription to utilize this feature.
+</Callout>
+
+<Callout kind="alert">
+  If you need to send the `SMS OTP LINK` to users outside India then please reach out
+  to us on [support](https://otpless.com/support) to activate it.
+</Callout>
