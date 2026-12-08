@@ -1,0 +1,408 @@
+---
+title: SNA Webhook — Event Reference
+description: Event reference for the SNA (Silent Network Authentication) webhook. Covers the API flow integration, sample payloads, payload structure, and error codes.
+metaTitle: SNA Webhook — Event Reference - OTPLESS
+---
+
+<Callout kind="info">
+  **API Flow** · Version 1.0 · 08 May 2026
+</Callout>
+
+## Overview
+
+The SNA (Silent Network Authentication) webhook fires whenever a silent auth attempt ends — success or failure. This document covers the **API flow** integration.
+
+## Sample Payloads
+
+Every finished SNA attempt delivers exactly one webhook. Two things vary between payloads:
+
+- **Outcome:** `status` is `SUCCESS` or `FAILED`. On `FAILED` an `error` object (code and message) is included; on `SUCCESS` it is omitted.
+- **Network detail:** depends on whether the client IP was resolved. When it is, `networkDetail` carries top-level `ip`, `ipType`, and `operator` (with a `callback` block). When it is not, `ipType` is `null` and a `continue` block appears alongside `callback`.
+
+What each block is:
+
+- **`authenticationDetails.phone`:** the verified mobile identity. This is the field you act on.
+- **`phoneDetail`:** operator, country, and SIM info for the number. Informational.
+- **`networkDetail`:** IP and operator seen during the SNA hops. Informational.
+- **`error`:** failure code and message; present only on `FAILED`.
+- **`correlationId` / `metaData`:** your own values echoed back (`metaData` is often empty). Trivial pass-throughs.
+
+<CodeGroup>
+  ```json meta="Success (IP resolved)"
+  {
+    "timestamp": 1784186223,
+    "eventType": "SNA",
+    "data": {
+      "correlationId": "DHVL001",
+      "authSessionId": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "status": "SUCCESS",
+      "operator": "AIRTEL",
+      "phoneDetail": {
+        "operator": "AIRTEL",
+        "countryCode": "91",
+        "country": "IN",
+        "type": "MOBILE",
+        "homeOperator": "VI",
+        "location": "India",
+        "timeZones": ["Asia/Calcutta"]
+      },
+      "networkDetail": {
+        "ip": "2401:4900:3b23:668d:84b4:7ff:fe59:f9bd",
+        "ipType": "IPV6",
+        "operator": "AIRTEL",
+        "callback": {
+          "ip": "2401:4900:c97c:caa6:85ce:3382:c6eb:151c",
+          "operator": "AIRTEL",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"
+        }
+      },
+      "authenticationDetails": {
+        "phone": {
+          "channel": ["SILENT_AUTH"],
+          "phoneNumber": "XXXXXXXXXX",
+          "countryCode": "+91",
+          "method": "SILENT_AUTH",
+          "requestId": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        }
+      },
+      "metaData": {}
+    }
+  }
+  ```
+
+  ```json meta="Success (no IP)"
+  {
+    "timestamp": 1784186418,
+    "eventType": "SNA",
+    "data": {
+      "correlationId": "DHVL001",
+      "authSessionId": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "status": "SUCCESS",
+      "operator": "AIRTEL",
+      "phoneDetail": {
+        "operator": "AIRTEL",
+        "countryCode": "91",
+        "country": "IN",
+        "type": "MOBILE",
+        "homeOperator": "VI",
+        "location": "India",
+        "timeZones": ["Asia/Calcutta"]
+      },
+      "networkDetail": {
+        "ipType": null,
+        "continue": {
+          "ip": "2401:4900:c97c:caa6:85ce:3382:c6eb:151c",
+          "operator": "AIRTEL",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"
+        },
+        "callback": {
+          "ip": "2401:4900:c97c:caa6:85ce:3382:c6eb:151c",
+          "operator": "AIRTEL",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"
+        }
+      },
+      "authenticationDetails": {
+        "phone": {
+          "channel": ["SILENT_AUTH"],
+          "phoneNumber": "XXXXXXXXXX",
+          "countryCode": "+91",
+          "method": "SILENT_AUTH",
+          "requestId": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        }
+      },
+      "metaData": {}
+    }
+  }
+  ```
+
+  ```json meta="Failed (IP resolved)"
+  {
+    "timestamp": 1784186515,
+    "eventType": "SNA",
+    "data": {
+      "correlationId": "DHVL001",
+      "authSessionId": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "status": "FAILED",
+      "error": {
+        "errorCode": "SP40011",
+        "errorMessage": "Verify failed"
+      },
+      "operator": "AIRTEL",
+      "phoneDetail": {
+        "operator": "AIRTEL",
+        "countryCode": "91",
+        "country": "IN",
+        "type": "MOBILE",
+        "homeOperator": "AIRTEL",
+        "location": "India",
+        "timeZones": ["Asia/Calcutta"]
+      },
+      "networkDetail": {
+        "ip": "2401:4900:3b23:668d:84b4:7ff:fe59:f9bd",
+        "ipType": "IPV6",
+        "operator": "AIRTEL",
+        "callback": {
+          "ip": "2401:4900:c97c:caa6:85ce:3382:c6eb:151c",
+          "operator": "AIRTEL",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"
+        }
+      },
+      "authenticationDetails": {
+        "phone": {
+          "channel": ["SILENT_AUTH"],
+          "phoneNumber": "XXXXXXXXXX",
+          "countryCode": "+91",
+          "method": "SILENT_AUTH",
+          "requestId": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        }
+      },
+      "metaData": {}
+    }
+  }
+  ```
+
+  ```json meta="Failed (no IP)"
+  {
+    "timestamp": 1784186646,
+    "eventType": "SNA",
+    "data": {
+      "correlationId": "DHVL001",
+      "authSessionId": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "status": "FAILED",
+      "error": {
+        "errorCode": "SP40011",
+        "errorMessage": "Verify failed"
+      },
+      "operator": "AIRTEL",
+      "phoneDetail": {
+        "operator": "AIRTEL",
+        "countryCode": "91",
+        "country": "IN",
+        "type": "MOBILE",
+        "homeOperator": "AIRTEL",
+        "location": "India",
+        "timeZones": ["Asia/Calcutta"]
+      },
+      "networkDetail": {
+        "ipType": null,
+        "continue": {
+          "ip": "106.192.228.162",
+          "operator": "AIRTEL",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"
+        },
+        "callback": {
+          "ip": "2401:4900:c91c:e813:e885:a850:31a:892",
+          "operator": "AIRTEL",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1"
+        }
+      },
+      "authenticationDetails": {
+        "phone": {
+          "channel": ["SILENT_AUTH"],
+          "phoneNumber": "XXXXXXXXXX",
+          "countryCode": "+91",
+          "method": "SILENT_AUTH",
+          "requestId": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        }
+      },
+      "metaData": {}
+    }
+  }
+  ```
+</CodeGroup>
+
+## Payload Structure
+
+**Required** = `Yes` (always in the payload), `Yes (on FAILED)` (present only in failure events), or `Yes (start leg)` (the start-leg network, sent as the root `ip`/`ipType`/`operator` **or** a `continue` block — one of the two). **Max length** is the maximum string length; `n/a` marks objects and arrays.
+
+### Top-level fields
+
+| Field | Type | Required | Description | Max length |
+| --- | --- | --- | --- | --- |
+| `eventType` | string | Yes | Always `"SNA"` | 16 |
+| `timestamp` | long | Yes | Unix epoch seconds | 20 |
+| `data` | object | Yes | Event payload — see `data` fields below | n/a |
+
+### `data` fields
+
+| Field | Type | Required | Description | Max length |
+| --- | --- | --- | --- | --- |
+| `authSessionId` | string | Yes | Auth session identifier | 56 |
+| `correlationId` | string | Yes | Merchant-supplied ID — present in API flow only | Merchant-defined |
+| `status` | string | Yes | `"FAILED"` or `"SUCCESS"` | 16 |
+| `error` | object | Yes (on `FAILED`) | Error detail — present only when status is `FAILED` | n/a |
+| `error.errorCode` | string | Yes (on `FAILED`) | SP code e.g. `"SP40012"` — FAILED only | 16 |
+| `error.errorMessage` | string | Yes (on `FAILED`) | Human-readable client-facing error message — FAILED only | 100 |
+| `operator` | string | Yes | Detected operator e.g. `"JIO"`, `"AIRTEL"`, `"VI"` — null if not detected | 6 |
+| `phoneDetail` | object | Yes | Phone-level detail — null if unavailable | n/a |
+| `networkDetail` | object | Yes | Network-level detail — null if unavailable | n/a |
+| `metaData` | object | Yes | Merchant’s `clientMetaData` from auth request | n/a |
+| `authenticationDetails` | object | Yes | Always present — contains the resolved mobile identity | n/a |
+
+### `authenticationDetails.phone`
+
+| Field | Type | Required | Description | Max length |
+| --- | --- | --- | --- | --- |
+| `phoneNumber` | string | Yes | National number without country code | 10 |
+| `countryCode` | string | Yes | Calling code with `+` prefix e.g. `"+91"` | 8 |
+| `channel` | string[] | Yes | Always `["SILENT_AUTH"]` | n/a |
+| `method` | string | Yes | Always `"SILENT_AUTH"` | 20 |
+| `requestId` | string | Yes | Transaction token | 56 |
+
+### `phoneDetail`
+
+| Field | Type | Required | Description | Max length |
+| --- | --- | --- | --- | --- |
+| `operator` | string | Yes | Network operator name e.g. `"AIRTEL"`, `"JIO"`, `"VI"` | 6 |
+| `countryCode` | string | Yes | Calling code without `+` e.g. `"91"` | 8 |
+| `country` | string | Yes | ISO 3166-1 alpha-2 e.g. `"IN"` | 8 |
+| `type` | string | Yes | Line type — typically `"MOBILE"` | 16 |
+| `homeOperator` | string | Yes | Home network operator (may differ on roaming/MNP) | 6 |
+| `location` | string | Yes | Human-readable country name | 32 |
+| `timeZones` | string[] | Yes | Time zones e.g. `["Asia/Calcutta"]` | n/a |
+
+`phoneDetail` itself is optional (see `data`); the fields above are present when it is.
+
+### `networkDetail`
+
+| Field | Type | Required | Description | Max length |
+| --- | --- | --- | --- | --- |
+| `ip` | string | Yes (start leg) | Resolved client IP, IPv4 or IPv6; null when the IP is not resolved | 64 |
+| `ipType` | string | Yes (start leg) | `"IPV4"` or `"IPV6"`; null when the IP is not resolved | 8 |
+| `operator` | string | Yes (start leg) | Network operator detected at the network level | 6 |
+| `continue.ip` | string | Yes (start leg) | Client IP at the SNA redirect (continue) step (IPv4 or IPv6) | 64 |
+| `continue.operator` | string | Yes (start leg) | Network operator detected at the continue step | 6 |
+| `continue.userAgent` | string | Yes (start leg) | HTTP client user-agent at the continue step | 512 |
+| `callback.ip` | string | Yes | Client IP on the operator callback | 64 |
+| `callback.operator` | string | Yes | Network operator at callback time | 6 |
+| `callback.userAgent` | string | Yes | HTTP client user-agent at callback time | 512 |
+
+`networkDetail` is optional. Top-level `ip` / `ipType` / `operator` appear when the IP is resolved; otherwise `ipType` is `null` and a `continue` block is present. `callback` is included when the operator callback occurs.
+
+## X-Signature — Webhook Request Signing
+
+Every outbound webhook request carries an `X-Signature` header so receivers can verify the payload was sent by OTPless and has not been tampered with.
+
+### Algorithm
+
+| Property | Value |
+| --- | --- |
+| Algorithm | HMAC-SHA256 |
+| Key encoding | UTF-8 |
+| Payload encoding | UTF-8 |
+| Output encoding | Base64 (standard) |
+
+**Inputs:**
+
+- `secret` — generated by OTPless and provided to you at endpoint registration.
+- `payload` — the raw JSON string sent as the HTTP request body.
+
+### HTTP Header
+
+```text
+X-Signature: <Base64-encoded HMAC-SHA256>
+```
+
+No prefix (e.g. no `sha256=`) — just the raw Base64 string.
+
+### Verification (Receiver Side)
+
+To verify an incoming webhook:
+
+1. Read the raw request body as a UTF-8 string — do not parse and re-serialize JSON, as whitespace differences will break the signature.
+2. Retrieve your endpoint secret (provided during subscription setup).
+3. Compute `HMAC-SHA256(secret, rawBody)` and Base64-encode the result.
+4. Compare your computed value to the `X-Signature` header using a constant-time comparison.
+
+<CodeGroup>
+  ```javascript Node.js
+  const crypto = require('crypto');
+
+  function verifySignature(secret, rawBody, headerValue) {
+    const computed = crypto
+      .createHmac('sha256', secret)
+      .update(rawBody, 'utf8')
+      .digest('base64');
+    return crypto.timingSafeEqual(
+      Buffer.from(computed),
+      Buffer.from(headerValue)
+    );
+  }
+  ```
+
+  ```python Python
+  import hmac, hashlib, base64
+
+  def verify_signature(secret: str, raw_body: str, header_value: str) -> bool:
+      computed = base64.b64encode(
+          hmac.new(secret.encode(), raw_body.encode(), hashlib.sha256).digest()
+      ).decode()
+      return hmac.compare_digest(computed, header_value)
+  ```
+
+  ```java Java
+  public static String generateHmacSha256(String secret, String data) throws Exception {
+      Mac mac = Mac.getInstance("HmacSHA256");
+      SecretKeySpec secretKeySpec = new SecretKeySpec(
+              secret.getBytes("UTF-8"), "HmacSHA256"
+      );
+      mac.init(secretKeySpec);
+      byte[] hash = mac.doFinal(data.getBytes("UTF-8"));
+      return Base64.getEncoder().encodeToString(hash);
+  }
+  ```
+</CodeGroup>
+
+## Error Codes
+
+| errorCode | errorMessage |
+| --- | --- |
+| `SP40003` | Verification failed / could not be completed. |
+| `SP40004` | Verification is not available for this country yet. |
+| `SP40005` | Operator not supported / could not be detected / SIM not supported. |
+| `SP40006` | SIM operator not enabled / Phone/MNP operator not enabled / no matching config. |
+| `SP40007` | Operator mismatch. |
+| `SP40008` | The phone number is invalid. |
+| `SP40009` | HE Failed / couldn’t verify with mobile network. |
+| `SP40010` | Operator server error. |
+| `SP40011` | Verify failed / phone number doesn’t match SIM. |
+| `SP40012` | Session expired / verification session has expired. |
+| `SP40013` | Device match could not be started. |
+| `SP50001` | Something went wrong on our end. |
+| `SP40020` | App network policy blocked verification. |
+| `SP40021` | Network unavailable / Unable to resolve with telecom. |
+| `SP40022` | Network configuration issue. |
+| `SP40023` | Verification timed out. |
+| `SP40024` | Could not reach verification server. |
+| `SP40025` | Secure connection failed. |
+| `SP40026` | Operator service error. |
+| `SP40027` | Edge service error. |
+| `SP40028` | Verification URL malformed. |
+| `SP40029` | Network permission denied. |
+| `SP40030` | Unexpected verification response. |
+| `SP40031` | Verification already in progress. Multiple request not allowed. |
+| `SP40032` | Invalid app credentials. |
+| `SP40033` | Conflict / Internal server error / Unauthorized. |
+| `SP40099` | Verification failed. |
+| `SP99999` | Unexpected error occurred. |
+| `5404` | An unknown error occurred. Please try again or contact support. |
+
+## Related references
+
+<Columns cols={2}>
+  <Card title="Overview" href="/api-reference/endpoint/sign-in/sna/overview" icon="book-open">
+    SNA integration model and end-to-end flow.
+  </Card>
+
+  <Card title="Initiate SNA" href="/api-reference/endpoint/sign-in/sna/initiate-sna" icon="play">
+    `POST /auth/v1/initiate/sna` — create an SNA transaction.
+  </Card>
+
+  <Card title="Check SNA status" href="/api-reference/endpoint/sign-in/sna/status" icon="circle-check">
+    `POST /auth/v1/status` — fetch the final result.
+  </Card>
+
+  <Card title="Errors" href="/api-reference/endpoint/sign-in/sna/errors" icon="triangle-exclamation">
+    SNA error codes and response formats.
+  </Card>
+</Columns>

@@ -1,0 +1,15 @@
+---
+title: Truecaller Authentication
+description: This endpoint initiates an Truecaller authentication flow.
+metaTitle: Truecaller Authentication - OTPLESS
+openapi: api-reference/2e2cadee552bdb226a9bcd5b4aa8ad13960e2462b606334d83e3158c3fbb5f96.json POST /v1/initiate/oauth
+---
+
+<Expandable title="💡 How to verify an Truecaller authentication Request?">
+  In case of `Truecaller`, extract the `requestId` parameter from the initiate request and use the `requestId` in Request Status API to authenticate the user.
+</Expandable>
+
+<Callout kind="info">
+  This API is accessible exclusively to users subscribed to the OTPless Pro plan.
+  Ensure you have an active [OTPless Pro Plan](https://otpless.com/dashboard/customer/connectors/OTPLESS_PRO) subscription to utilize this feature.
+</Callout>

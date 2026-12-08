@@ -1,0 +1,26 @@
+---
+title: Send Magic link (Phone)
+description: This endpoint initiates a Magic Link to be sent to the specified phone number using the provided channels.
+metaTitle: Send Magic link (Phone) - OTPLESS
+openapi: api-reference/4a45d293d13766fa777522487202dca6555e91c988c6c467baeb3829f419c18b.json POST /auth/v1/initiate/magiclink
+---
+
+<Expandable title="💡 How to verify an Magic Link?">
+  In case of `Magic link`, extract the `code` parameter from the redirect URI and use the Verify Code API to authenticate the user.
+</Expandable>
+
+<Expandable title="💡 What's Redirect URI?">
+  It is the URL where the user will be redirected after clicking the magic link.
+  The Redirect URI serves as the endpoint for receiving the authentication code
+  upon successful authentication. [Know more](/knowledge-base/redirect-uri)
+</Expandable>
+
+<Callout kind="alert">
+  This API is accessible exclusively to users subscribed to the OTPless Pro plan.
+  Ensure you have an active [OTPless Pro Plan](https://otpless.com/dashboard/customer/connectors/OTPLESS_PRO) subscription to utilize this feature.
+</Callout>
+
+<Callout kind="alert">
+  If you need to send the `SMS MAGIC LINK` to users outside India then please reach out
+  to us on [support](https://otpless.com/support) to activate it.
+</Callout>
