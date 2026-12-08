@@ -1,0 +1,253 @@
+---
+title: Pre-Built UI
+description: Leverage our Pre-Built UI for rapid integration and customization of authentication flows in your application. This setup allows you to adjust appearance and functionality through the OTPLESS dashboard with minimal coding.
+metaTitle: Pre-Built UI - OTPLESS
+---
+
+### Requirements
+
+- The compileSdk version should be **35**.
+- The minimum SDK version supported by the SDK is **21**.
+- The kotlin version should be **1.9.0 and above**.
+- The gradle version should be **8.3.1 and above**.
+
+## Step 1: Add SDK Dependency
+
+To get started, incorporate the OTPLESS SDK into your project. Update your app’s `build.gradle` file by adding the following dependency:
+
+```groovy build.gradle
+implementation 'io.github.otpless-tech:otpless-android-sdk:2.6.3'
+```
+
+<Callout kind="info">
+  Make sure to `synchronize` your Gradle project to fetch the dependency.
+</Callout>
+
+## Step 2: Configure AndroidManifest.xml
+
+Modify your `AndroidManifest.xml` to include an intent filter within the activity responsible for sign-up or sign-in. This setup is crucial for handling deep links.
+
+```xml AndroidManifest.xml
+<intent-filter>
+  <action android:name="android.intent.action.VIEW" />
+  <category android:name="android.intent.category.DEFAULT" />
+  <category android:name="android.intent.category.BROWSABLE" />
+  <data android:host="otpless" android:scheme="otpless.your_app_id_in_lowercase" />
+</intent-filter>
+```
+
+<Callout kind="tip">
+  Replace `YOUR_APP_ID` with [your actual App
+  ID](https://otpless.com/dashboard/customer/dev-settings/apiKeys) provided in
+  your OTPLESS dashboard.
+</Callout>
+
+Additionally, ensure your activity is set to `singleTop` launch mode and `exported` attribute is true:
+
+```xml AndroidManifest.xml
+android:launchMode="singleTop"
+android:exported="true"
+```
+
+## Step 3: Configure Your Signup/Sign In Activity
+
+<Tabs>
+  <Tab title="Java">
+    First, import necessary classes from the OTPLESS SDK:
+
+    ```java
+    import com.otpless.dto.OtplessResponse;
+    import com.otpless.main.OtplessManager;
+    import com.otpless.main.OtplessView;
+    ```
+
+    Declare an `OtplessView` instance:
+
+    ```java
+    OtplessView otplessView;
+    ```
+
+    Within your `onCreate()` method, initialize and set up the OTPLESS Sign in:
+
+    ```java
+    // Initialise OtplessView
+    otplessView = OtplessManager.getInstance().getOtplessView(this);
+    OtplessRequest request = new OtplessRequest("YOUR_APP_ID");
+    otplessView.setCallback(request, this::onOtplessCallback);
+    otplessView.showOtplessLoginPage(request, this::onOtplessCallback);
+    ```
+  </Tab>
+
+  <Tab title="Kotlin">
+    First, import necessary classes from the OTPLESS SDK:
+
+    ```kotlin
+    import com.otpless.dto.OtplessResponse
+    import com.otpless.main.OtplessManager
+    import com.otpless.main.OtplessView
+    ```
+
+    Declare an `OtplessView` instance:
+
+    ```kotlin
+    private lateinit var otplessView: OtplessView
+    ```
+
+    Within your `onCreate()` method, initialize and set up the OTPLESS Sign in:
+
+    ```kotlin
+    // Initialise OtplessView
+    otplessView = OtplessManager.getInstance().getOtplessView(this)
+    val request = OtplessRequest("YOUR_APP_ID")
+    otplessView.setCallback(request, this::onOtplessCallback)
+    otplessView.showOtplessLoginPage(request, this::onOtplessCallback)
+    ```
+  </Tab>
+</Tabs>
+
+<Columns cols={2}>
+  <Card title="Configure Auth Method" href="https://otpless.com/dashboard/customer/channels" icon="key">
+    Select from a wide array of auth methods, including SMS, WhatsApp, Email,
+    Google, and many more
+  </Card>
+
+  <Card title="Configure UI" href="https://otpless.com/dashboard/customer/customization" icon="palette">
+    Customize logos, headings, color schemes, and more to match your brand
+    identity and improve UX.
+  </Card>
+</Columns>
+
+## Step 4: Handle Callback
+
+Implement a callback method to handle the response from the OTPLESS SDK:
+
+<Tabs>
+  <Tab title="Java">
+    ```java
+    private void onOtplessCallback(OtplessResponse response) {
+    if (response.getErrorMessage() != null) {
+        // Handle error
+    } else {
+        final String token = response.getData().optString("token");
+        // Proceed with token verification
+        Log.d("Otpless", "Token: " + token);
+    }
+    }
+
+    ```
+
+    **Override `onNewIntent()`**
+
+    Ensure you override the `onNewIntent()` method to correctly handle intent verification:
+
+    ```java
+    if (otplessView != null) {
+        otplessView.onNewIntent(intent);
+    }
+    ```
+  </Tab>
+
+  <Tab title="Kotlin">
+    ```kotlin
+    private fun onOtplessCallback(response: OtplessResponse) {
+    if (response.errorMessage != null) {
+    // todo error handing
+    } else {
+    val token = response.data.optString("token")
+    // todo token verification with api
+    Log.d("Otpless", "token: $token")
+    }
+    }
+    ```
+
+    **Override `onNewIntent()`**
+
+    Ensure you override the `onNewIntent()` method to correctly handle intent verification:
+
+    ```kotlin
+    if (otplessView != null) {
+        otplessView.onNewIntent(intent)
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Step 5: Handle Back Press
+
+Override the `onBackPressed()` method to manage back press actions properly:
+
+<Tabs>
+  <Tab title="Java">
+    ```java
+    // make sure you call this code before super.onBackPressed();
+    if (otplessView.onBackPressed()) return;
+    ```
+  </Tab>
+
+  <Tab title="Kotlin">
+    ```kotlin
+    // make sure you call this code before super.onBackPressed();
+    if (otplessView.onBackPressed()) return
+    ```
+  </Tab>
+</Tabs>
+
+## **🏁 Checkpoint**
+
+To ensure a smooth integration process:
+
+1. Deploy your app/website with the included OTPLESS SDK.
+2. Conduct tests to verify the sign-in flow functions correctly.
+3. Ensure that after a successful sign-in, the user is redirected back to your app/website and their information is correctly logged in the console.
+
+### User Information Response Structure
+
+The structure of the user information returned upon successful sign-in is as follows:
+
+```json
+{
+  "status": "SUCCESS",
+  "token": "unique_token_here",
+  "userId": "unique_user_id_here",
+  "timestamp": "ISO_timestamp_here",
+  "identities": [
+    {
+       "identityType": "EMAIL",
+      "identityValue": "user@example.com",
+      "channel": "OAUTH",
+      "methods": [
+        "GOOGLE"
+      ],
+      "name": "User Name",
+      "verified": true,
+      "verifiedAt": "ISO_timestamp_here",
+      "isCompanyEmail": "true"
+    }
+  ],
+  "idToken": "jwt_token",
+  "network": {
+    "ip": "127.0.0.1",
+    "timezone": "Asia/Kolkata",
+    "ipLocation": {}
+  },
+  "deviceInfo": {},
+  "sessionInfo": {},
+  "firebaseInfo": {},
+}
+```
+
+<Callout kind="tip">
+  You can check out a complete sample response [`here.`](/frontend-sdks/references/sample-response)
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Validate ID Token" href="/api-reference/endpoint/verifytoken/id-token-validate" icon="lucide:shield-check">
+    Learn how to securely \`validate ID token\` returned by OTPLESS android SDK to ensure the authenticity of sign-in events from your backend server.
+  </Card>
+
+  <Card title="Validate Token (Opaque)" href="/api-reference/endpoint/verifytoken/verify-token-with-secure-data" icon="lucide:shield-check">
+    Learn how to securely \`validate token\` returned by OTPLESS android SDK to ensure the authenticity of sign-in events from your backend server.
+  </Card>
+</Columns>

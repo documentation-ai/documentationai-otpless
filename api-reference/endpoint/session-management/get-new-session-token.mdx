@@ -1,0 +1,11 @@
+---
+title: Get New Session Token
+description: Fetches a new `sessionToken` using the `refreshToken` provided by OTPLESS. The `sessionToken` is a short lived token that must be replaced by a new token when the current token expires. `refreshToken` has a longer expiry and is used to create a new `sessionToken` till the `refreshToken` is valid. Th…
+metaTitle: Get New Session Token - OTPLESS
+metaDescription: Fetches a new sessionToken using the refreshToken provided by OTPLESS. The sessionToken is a short lived token that must be replaced by a new token when the current token expires. refreshToken has a longer expiry and is used to create a new sessionToken till the refreshToken is valid. This server-to-server call requires the clientId and clientSecret.
+openapi: api-reference/c4d6d4b2f5643f973adbaf107fb9310969df2ad855bde8fe78096b8d70a22e4c.json POST /v1/sessions/get-new-session-token
+---
+
+<Expandable title="💡 About Get New Session Token API">
+  Creates a new `sessionToken` when the old `sessionToken` expires using the `refreshToken` issued by OTPLESS on successful authentication.
+</Expandable>

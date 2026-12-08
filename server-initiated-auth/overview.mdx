@@ -1,0 +1,164 @@
+---
+title: Overview
+description: End-to-end overview of the SDK-based authentication flow — how the OTPless Create API, SDK, and Status Check API stitch together across platforms.
+metaTitle: Overview - OTPLESS
+---
+
+This guide covers the **SDK-based authentication** integration using the OTPless SDK. The flow is designed for backend-controlled, server-verified authentication: your server creates the auth request, the client app runs it through the SDK, and your server confirms the result.
+
+## The three building blocks
+
+The integration is built from three pieces that work together regardless of platform (Android, iOS, or web):
+
+| Step | Component | Where it runs | Purpose |
+| --- | --- | --- | --- |
+| **1\. Create** | [Create API](/server-initiated-auth/create-api) | Your server → OTPless Server | Registers the user’s identity (phone number or email) and returns a `requestId` that links the identity to a future auth flow. |
+| **2\. Initialize & Start** | [Android](/server-initiated-auth/android-sdk) / [iOS](/server-initiated-auth/ios-sdk) / [Web](/server-initiated-auth/web-sdk) SDK | Client app | Initializes the SDK, then starts authentication with the `requestId`. The SDK drives the authentication and emits lifecycle callbacks. |
+| **3\. Status Check** | [Status Check API](/server-initiated-auth/status-check-api) | Your server → OTPless Server | Your backend polls the consolidated auth status for the `requestId` and decides the final outcome. |
+
+<Callout kind="alert">
+  The **server is the source of truth**. Your backend must rely on the [Status Check API](/server-initiated-auth/status-check-api) result — not the SDK callback alone — to confirm a successful login.
+</Callout>
+
+## How the SDK and APIs stitch together
+
+The `requestId` is the thread that ties every step together:
+
+1. Your **server** calls **Create** with the user’s identity and receives a `requestId`.
+2. Your **server** hands the `requestId` back to the **client app**.
+3. The **client app** passes the `requestId` to the **SDK** via `start()`.
+4. The **SDK** performs the authentication with the **OTPless Server** and reports progress through callbacks.
+5. Independently, your **server** polls **Status Check** with the same `requestId` to determine the final, authoritative result.
+
+## Data flow
+
+The flow is the same on every platform — only the SDK calls differ. The client app starts polling its own backend immediately after calling `start(requestId)`, while the SDK runs the authentication in parallel.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant APP as Client App
+    participant SDK as OTPless SDK
+    participant OTPS as OTPless Server
+    participant MS as Client Server
+
+    U->>APP: Enter phone number / email (or use identity on file)
+    APP->>MS: Send identity / auth intent
+    MS->>OTPS: Create Request ID API {phoneNumber | email}
+    OTPS-->>MS: requestId generated
+    MS-->>APP: Return requestId
+    APP->>SDK: start(requestId)
+
+    Note over APP,MS: Client App starts polling immediately after start(requestId)
+
+    par Client App polls final status
+        loop Until final status
+            APP->>MS: Poll auth status {requestId}
+            MS->>OTPS: Status Check API {requestId}
+            OTPS-->>MS: PENDING / SUCCESS / FAILED
+            MS-->>APP: Current auth status
+        end
+    and SDK authentication flow
+        SDK->>OTPS: Start auth with requestId
+        OTPS->>OTPS: Run backend pre-checks
+        alt Pre-check failed
+            OTPS-->>SDK: AUTH_TERMINATED
+            SDK-->>APP: Callback AUTH_TERMINATED (failed, terminal)
+        else Pre-check passed
+            OTPS-->>SDK: INITIATED
+            SDK-->>APP: Callback INITIATE (non-terminal)
+            OTPS->>OTPS: Perform authentication
+            alt Authentication success
+                OTPS-->>SDK: Authentication success
+                SDK-->>APP: Callback ONETAP (success, terminal)
+            else Authentication failed / expired
+                OTPS-->>SDK: Authentication failed
+                SDK-->>APP: Callback AUTH_TERMINATED (failed, terminal)
+            end
+        end
+    end
+
+    alt Final status is SUCCESS
+        APP-->>U: User logged in, proceed with journey
+    else Final status is FAILED
+        APP-->>U: Show failure / retry flow
+    end
+```
+
+### How to perform the status check
+
+There are two ways to drive the [Status Check API](/server-initiated-auth/status-check-api) poll:
+
+<ExpandableGroup>
+  <Expandable title="Option 1: Poll right after start()">
+    Begin polling from your backend immediately after calling the SDK `start()` method, and keep polling until you receive a **terminal state** (`SUCCESS` or `FAILED`).
+
+    Always enforce a **timeout threshold** — if no terminal state is reached within that window, stop polling and mark the transaction as **failed (timeout)**. This prevents the poll from running indefinitely if the flow never resolves.
+  </Expandable>
+
+  <Expandable title="Option 2: Poll once after the SDK terminal callback (recommended)">
+    Wait for the SDK to emit a terminal callback (`ONETAP` or `AUTH_TERMINATED`), and only then call the Status Check API **once** to fetch the final, authoritative status.
+
+    This makes a single call instead of repeated polling, but it relies on the SDK callback being delivered to the client.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  Regardless of the approach, the [Status Check API](/server-initiated-auth/status-check-api) result from your server — not the SDK callback alone — is the source of truth for confirming a successful login.
+</Callout>
+
+## SDK callback states
+
+The SDK works in two steps, and each step has its own set of callbacks. First, the SDK must be **initialized**. Once initialization succeeds, you invoke the **`start()`** method to begin authentication.
+
+#### Step 1: Initialization callbacks
+
+Emitted when you initialize the SDK.
+
+| Callback | State | Meaning |
+| --- | --- | --- |
+| `SDK_READY` | Non-terminal | SDK initialized successfully. You may enable the continue button or proceed with auth. |
+| `FAILED` | Terminal | SDK failed to initialize. Retry initialization. |
+
+#### Step 2: Start callbacks
+
+Emitted after you invoke `start()` to begin authentication.
+
+| Callback | State | Meaning |
+| --- | --- | --- |
+| `INITIATE` | Non-terminal | Backend pre-checks passed and authentication is in progress. Show a loading state. |
+| `ONETAP` | **Success — terminal** | Authentication completed successfully. |
+| `AUTH_TERMINATED` | **Failed — terminal** | Auth could not complete. Emitted either because pre-checks failed, or because authentication was attempted and then failed/expired. |
+
+<Callout kind="info">
+  The callbacks above describe the Android and iOS SDKs. The **Web SDK**
+  differs: authentication is started with `initiate()` rather than `start()`,
+  readiness is read from `isReady()` instead of an `SDK_READY` callback, and
+  terminal failures arrive on `FAILED` instead of `AUTH_TERMINATED`. See the
+  [Web SDK](/server-initiated-auth/web-sdk) page.
+</Callout>
+
+## What to read next
+
+<Columns cols={2}>
+  <Card title="Create API" href="/server-initiated-auth/create-api" icon="plus">
+    Generate a `requestId` from the user’s phone number or email.
+  </Card>
+
+  <Card title="Android SDK" href="/server-initiated-auth/android-sdk" icon="fa-brands:android">
+    Initialize and start authentication on Android.
+  </Card>
+
+  <Card title="iOS SDK" href="/server-initiated-auth/ios-sdk" icon="fa-brands:apple">
+    Initialize and start authentication on iOS.
+  </Card>
+
+  <Card title="Web SDK" href="/server-initiated-auth/web-sdk" icon="globe">
+    Initialize and initiate authentication on the web.
+  </Card>
+
+  <Card title="Status Check API" href="/server-initiated-auth/status-check-api" icon="circle-check">
+    Poll the authoritative auth status from your server.
+  </Card>
+</Columns>

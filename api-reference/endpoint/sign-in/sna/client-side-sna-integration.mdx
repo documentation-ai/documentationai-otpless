@@ -1,0 +1,472 @@
+---
+title: Client-side SNA Integration
+description: "Build the client (app) side of API-based (link) SNA: check mobile data, read the SIM operator, send the request over cellular, force IPv4/IPv6, and log the exchange. Android and iOS reference code."
+metaTitle: Client-side SNA Integration - OTPLESS
+---
+
+This is the client side of SNA for the **API (link) flow**: you do not use the OTPless SDK. Your backend creates the request and reads the result; the app’s only job is to send one request over the mobile network so the carrier can identify the number.
+
+The app does four things:
+
+1. Check that mobile data is on. SNA does not work on Wi-Fi.
+2. Read the data SIM’s operator (`mcc`/`mnc`). Android only, optional.
+3. Open the SMV URL over cellular. This is the main step.
+4. Force IPv4 or IPv6 if a carrier needs it. Optional.
+
+The carrier identifies the number from the SIM that sends the request, not from any data the app includes. The app never sees the result: your backend gets the final `SUCCESS`/`FAILED` verdict by calling the [Status API](/api-reference/endpoint/sign-in/sna/status).
+
+Copy the `OtplessSimUtils` SDK layer from the [sample apps](#sample-apps) into your app; it is ready to build. Each step below is one `OtplessSimUtils` call.
+
+## Requirements
+
+- **Android:** `minSdk` 24\. Permissions: `INTERNET`, `ACCESS_NETWORK_STATE`, `CHANGE_NETWORK_STATE`. The sample uses OkHttp/Retrofit and Kotlin coroutines.
+- **iOS:** the SDK sources are iOS 13.0+, Swift 5.5+, and use only `Foundation` and `Network` (no third-party libraries). The sample app targets iOS 17.0 for its demo UI only.
+
+## Flow
+
+Your backend handles Initiate, Status, and OTPless. See the [SNA Overview](/api-reference/endpoint/sign-in/sna/overview) for the full flow.
+
+```mermaid
+sequenceDiagram
+    participant App as Client app
+    participant BE as Your backend
+    participant Net as Cellular network
+
+    Note over App: check mobile data (else fall back)<br/>read mcc/mnc (Android, optional)
+    App->>BE: phone number (+ mcc/mnc)
+    BE-->>App: SMV URL
+    App->>Net: open SMV URL over cellular (follow redirects)
+    Net-->>App: 200 / 400 acknowledgement (no result)
+    App->>BE: ask for the result
+    BE-->>App: SUCCESS / FAILED
+    Note over App: sign in, or fall back
+```
+
+## Full example (client side)
+
+Keep `/initiate/sna` and `/status` on your backend (it holds `clientId`/`clientSecret`); the app only opens the returned URL over cellular.
+
+<CodeGroup>
+  ```kotlin Android
+  import android.content.Context
+  import com.otpless.simutils.OtplessSimUtils
+  import com.otpless.simutils.SimResponse
+  import com.otpless.simutils.sim.isCellularDataUsable
+
+  // Your backend holds clientId/clientSecret and makes the /initiate/sna and /status calls.
+  interface AuthBackend {
+      suspend fun initiate(phoneNumber: String, mcc: String?, mnc: String?): InitiateResult
+      suspend fun status(requestId: String): String   // SUCCESS / FAILED / EXPIRED
+  }
+
+  data class InitiateResult(val smvUrl: String, val requestId: String)
+
+  // Run from a coroutine (lifecycleScope / viewModelScope).
+  suspend fun runSna(context: Context, phoneNumber: String, backend: AuthBackend): String {
+      val simUtils = OtplessSimUtils(context.applicationContext)
+
+      // 1. Gate on cellular (tiered; survives OEMs that hide cellular under Wi-Fi).
+      if (!isCellularDataUsable(context)) return "Cellular data not usable"
+
+      // 2. Read the data SIM (may be empty).
+      val detail = simUtils.getDataSimDetail()
+      val mcc = detail["mcc"]?.takeIf { it.isNotEmpty() }
+      val mnc = detail["mnc"]?.takeIf { it.isNotEmpty() }
+
+      // 3. Backend returns the SMV URL.
+      val init = backend.initiate(phoneNumber, mcc, mnc)
+
+      // 4. Open it over cellular. Handshake ack only, not the verdict.
+      when (val res = simUtils.fetchOverCellular(init.smvUrl)) {
+          is SimResponse.Error -> return "SMV fetch failed: ${res.errorMessage}"
+          is SimResponse.Api -> if (res.statusCode !in 200..299) return "HTTP ${res.statusCode}"
+      }
+
+      // 5. Backend polls for the real verdict.
+      return backend.status(init.requestId)
+  }
+  ```
+
+  ```swift iOS
+  import Foundation
+
+  // Your backend holds clientId/clientSecret and makes the /initiate/sna and /status calls.
+  protocol AuthBackend {
+      func initiate(phoneNumber: String, mcc: String?, mnc: String?) async throws -> InitiateResult
+      func status(requestId: String) async throws -> String   // SUCCESS / FAILED / EXPIRED
+  }
+
+  struct InitiateResult {
+      let smvUrl: URL
+      let requestId: String
+  }
+
+  func runSna(phoneNumber: String, backend: AuthBackend) async -> String {
+      let simUtils = OtplessSimUtils()
+
+      // 1. Gate on cellular.
+      guard await simUtils.isMobileDataOn() else { return "Cellular data is off" }
+
+      // 2. Read the data SIM (always empty on iOS; kept for parity).
+      let detail = simUtils.getDataSimDetail()
+      let mcc = detail["mcc"]
+      let mnc = detail["mnc"]
+
+      do {
+          // 3. Backend returns the SMV URL.
+          let initResult = try await backend.initiate(phoneNumber: phoneNumber, mcc: mcc, mnc: mnc)
+
+          // 4. Open it over cellular. Handshake ack only, not the verdict.
+          switch await simUtils.fetchOverCellular(initResult.smvUrl) {
+          case .error(let message):
+              return "SMV fetch failed: \(message)"
+          case .api(let statusCode, _, _):
+              guard (200..<300).contains(statusCode) else { return "HTTP \(statusCode)" }
+          }
+
+          // 5. Backend polls for the real verdict.
+          return try await backend.status(requestId: initResult.requestId)
+      } catch {
+          return "SNA failed: \(error.localizedDescription)"
+      }
+  }
+  ```
+</CodeGroup>
+
+## Check mobile data is on
+
+SNA runs on cellular, not Wi-Fi. Gate on this before proceeding.
+
+On Android the SDK gives you two checks. `sim.isMobileDataOn()` is the basic one: it reads the data toggle and scans for a visible cellular transport. Some phones (Samsung and others) hide cellular while Wi-Fi is on, so that check can wrongly return `false`. `isCellularDataUsable(context)` is the robust one, and what the sample uses: if the toggle is on but no cellular is visible, it asks the system to bring cellular up and confirms it actually comes up. On iOS there is one check, `sim.isMobileDataOn()`, which reports cellular reachability within a 1-second budget.
+
+<CodeGroup>
+  ```kotlin Android
+  import android.content.Context
+  import androidx.lifecycle.lifecycleScope
+  import com.otpless.simutils.OtplessSimUtils
+  import com.otpless.simutils.sim.isCellularDataUsable   // note: in the .sim package
+  import kotlinx.coroutines.launch
+
+  val simUtils = OtplessSimUtils(context.applicationContext)
+
+  // Both checks are suspend; gate from a coroutine (lifecycleScope on an Activity/Fragment).
+  lifecycleScope.launch {
+      // Basic: data toggle + a visible cellular transport. Can false-negative on OEMs
+      // (Samsung and others) that hide cellular under Wi-Fi.
+      val basic = simUtils.isMobileDataOn()
+
+      // Robust (recommended): adds an active probe for those OEMs. Gate on this.
+      if (!isCellularDataUsable(context)) {
+          showError("Turn on mobile data (and disable Wi-Fi if needed).")   // fall back to OTP
+          return@launch
+      }
+      proceedWithSna()
+  }
+  ```
+
+  ```swift iOS
+  // SDK types are same-target: no import needed.
+  let simUtils = OtplessSimUtils()
+
+  // One check on iOS: async cellular reachability within a ~1s budget.
+  Task {
+      guard await simUtils.isMobileDataOn() else {
+          showError("Turn on cellular data (and disable Wi-Fi if needed).")   // fall back to OTP
+          return
+      }
+      await proceedWithSna()
+  }
+  ```
+</CodeGroup>
+
+Under the hood: `CellularProbe.kt` (Android) and `SimUtils.swift` (iOS).
+
+## Read the data SIM operator (MCC/MNC)
+
+Read this from the data SIM (the one used for mobile data on a dual-SIM phone) and send `mcc`/`mnc` to your backend with the phone number. OTPless uses them at Initiate to check the operator against the number. iOS no longer exposes this.
+
+<CodeGroup>
+  ```kotlin Android
+  import com.otpless.simutils.OtplessSimUtils
+  import org.json.JSONObject
+
+  // Empty map when no SIM is ready. Keys: "mcc", "mnc", "carrierName".
+  val simUtils = OtplessSimUtils(context.applicationContext)
+
+  val simDetail: Map<String, String> = simUtils.getDataSimDetail()
+  val mcc = simDetail["mcc"]
+  val mnc = simDetail["mnc"]
+
+  // Send mcc/mnc to your backend with the number; omit when empty (optional hints).
+  val payload = JSONObject().apply {
+      put("phoneNumber", "+91$phone")
+      if (!mcc.isNullOrEmpty()) put("mcc", mcc)
+      if (!mnc.isNullOrEmpty()) put("mnc", mnc)
+  }
+  ```
+
+  ```swift iOS
+  import Foundation   // for JSONSerialization
+
+  // Always [:] on iOS (Apple removed CTCarrier MCC/MNC). Kept for parity with Android.
+  let simUtils = OtplessSimUtils()
+
+  let simDetail: [String: String] = simUtils.getDataSimDetail()
+  let mcc = simDetail["mcc"]   // nil on iOS
+  let mnc = simDetail["mnc"]
+
+  // Send the number, plus mcc/mnc when present, then POST to your backend.
+  var payload: [String: Any] = ["phoneNumber": "+91\(phone)"]
+  if let mcc = mcc, !mcc.isEmpty { payload["mcc"] = mcc }
+  if let mnc = mnc, !mnc.isEmpty { payload["mnc"] = mnc }
+  let bodyData = try? JSONSerialization.data(withJSONObject: payload)
+  ```
+</CodeGroup>
+
+The values come from the SIM’s currently registered carrier, so on a ported number they can differ from the original operator. Under the hood: `SimUtils.kt`.
+
+## Open the SMV URL over cellular
+
+This is the main step. `fetchOverCellular` pins the request to the cellular interface, opens the SMV URL, follows the carrier redirect chain, then restores normal routing. The SDK handles the pinning, cleanup, and redirects, so there is no socket or network binding for you to manage.
+
+The chain redirects through the carrier and back. The client follows `301`, `302`, `303`, `307`, and `308`, up to 20 hops. POST becomes GET on `301`/`302`/`303`; the method and body are preserved on `307`/`308`.
+
+<CodeGroup>
+  ```kotlin Android
+  import com.otpless.simutils.OtplessSimUtils
+  import com.otpless.simutils.SimResponse
+  import com.otpless.simutils.api.DnsPolicy
+  import kotlin.time.Duration.Companion.seconds
+
+  // fetchOverCellular pins to cellular, follows carrier redirects, restores routing.
+  // `link` is the SMV URL from your backend. Call from a coroutine.
+  suspend fun openSmvUrl(simUtils: OtplessSimUtils, link: String) {
+      val result = simUtils.fetchOverCellular(
+          url = link,
+          timeout = 15.seconds,       // default
+          dnsPolicy = DnsPolicy.ALL,  // default
+      )
+
+      when (result) {
+          // Got an HTTP reply (incl. 4xx/5xx). Handshake ack, NOT the verdict.
+          is SimResponse.Api -> println("ack: HTTP ${result.statusCode}")
+          // No HTTP response: timeout / no cellular / cancelled / bad URL.
+          is SimResponse.Error -> println("open link failed: ${result.errorMessage}")
+      }
+      // Backend polls /status with the requestId for the real SUCCESS/FAILED verdict.
+  }
+
+  // One exchange at a time. clean() cancels the in-flight call (e.g. user left the screen).
+  fun cancelInFlight(simUtils: OtplessSimUtils) {
+      simUtils.clean()
+  }
+  ```
+
+  ```swift iOS
+  import Foundation   // for URL; SDK types need no import (same target)
+
+  // fetchOverCellular pins to cellular, follows carrier redirects, restores routing.
+  // `link` is the SMV URL from your backend.
+  func openSmvUrl(_ simUtils: OtplessSimUtils, link: URL) async {
+      let result = await simUtils.fetchOverCellular(
+          link,
+          timeout: 15,        // default, seconds
+          dnsPolicy: .all     // default
+      )
+
+      switch result {
+      // Got an HTTP reply (incl. 4xx/5xx). Handshake ack, NOT the verdict.
+      case .api(let statusCode, _, _):
+          print("ack: HTTP \(statusCode)")
+      // No HTTP response: timeout / no cellular / cancelled / bad URL.
+      case .error(let message):
+          print("open link failed: \(message)")
+      }
+      // Backend polls /status with the requestId for the real SUCCESS/FAILED verdict.
+  }
+
+  // One exchange at a time. clean() cancels the in-flight call (e.g. user left the screen).
+  func cancelInFlight(_ simUtils: OtplessSimUtils) {
+      simUtils.clean()
+  }
+  ```
+</CodeGroup>
+
+You get one of two results:
+
+- **`Api`:** an HTTP exchange completed. You get the `statusCode`, `contentType`, and `body` (including on `4xx`/`5xx`).
+- **`Error`:** no HTTP response (timeout, no cellular, cancelled, bad URL). You get an `errorMessage`.
+
+<Callout kind="alert">
+  This is only an acknowledgement that the redirect chain ran. The app never gets the auth result or the failure reason, just an HTTP `200` or `400`. The verdict (`SUCCESS`/`FAILED`) and its reason come only from the [Status API](/api-reference/endpoint/sign-in/sna/status). Reason codes are in [SNA errors](/api-reference/endpoint/sign-in/sna/errors).
+</Callout>
+
+Under the hood: `OtplessCellularNetwork.kt` / `SnaRepositoryImpl.kt` (Android) and `SnaApiImpl.swift` (iOS).
+
+## Force IPv4 or IPv6
+
+Optional. Some carrier gateways answer on only one address family, and a chain that switches between IPv4 and IPv6 across hops can break the carrier’s session match. You can pin the whole chain to one family.
+
+<CodeGroup>
+  ```kotlin Android
+  import com.otpless.simutils.OtplessSimUtils
+  import com.otpless.simutils.SimResponse
+  import com.otpless.simutils.api.DnsPolicy
+
+  // dnsPolicy: ALL (default) | IPV4 | IPV6. Forcing a family auto-falls-back to the
+  // other if it has no records. Leave at ALL unless a carrier needs a fixed family.
+  suspend fun openForcingIpv4(simUtils: OtplessSimUtils, smvUrl: String): SimResponse {
+      return simUtils.fetchOverCellular(smvUrl, dnsPolicy = DnsPolicy.IPV4)
+  }
+  ```
+
+  ```swift iOS
+  import Foundation   // for URL; SDK types need no import (same target)
+
+  // dnsPolicy: .all (default) | .ipv4 | .ipv6. Forcing a family retries once with the
+  // other on failure. Leave at .all unless a carrier needs a fixed family.
+  func openForcingIPv4(simUtils: OtplessSimUtils, smvUrl: URL) async -> SimResponse {
+      return await simUtils.fetchOverCellular(smvUrl, dnsPolicy: .ipv4)
+  }
+  ```
+</CodeGroup>
+
+Under the hood: `DnsPolicyFilter` in `SnaApi.kt` and `selectPolicy` in `SnaRepositoryImpl.kt` (Android), and `buildConnection` in `SnaApiImpl.swift` (iOS).
+
+## Allowlist the carrier hosts
+
+Carrier SNA endpoints use plain HTTP, which the OS blocks by default. Allow cleartext for these hosts, or the request fails (often with an unclear TLS error):
+
+```text
+80.in.safr.sekuramobile.com
+api-csp.airtel.in
+v4-api-csp.airtel.in
+partnerapi.jio.com
+in-vil.ipification.com
+```
+
+- **Android:** add them to `network_security_config.xml`.
+- **iOS:** add ATS exceptions for them in `Info.plist`.
+
+Add any other host your SMV links can redirect to. The sample apps ship a ready-to-copy config with the current list.
+
+## Log the exchange (optional)
+
+To debug failures in the field, pass a tracker. Both apps emit the same events and error categories (listed in the code comments).
+
+<CodeGroup>
+  ```kotlin Android
+  import android.util.Log
+  import com.otpless.simutils.OtplessSimUtils
+  import com.otpless.simutils.api.SnaTracker
+
+  // Optional. onEvent(name, attrs) fires for four events: sna_hop_started,
+  // sna_hop_completed, sna_redirect, sna_exchange_failed. attrs never contain the
+  // full URL or phone number, so they are safe to log as-is.
+  val tracker = SnaTracker { name, attrs ->
+      runCatching { Log.d("otpless-sna", "$name $attrs") }   // never throw back into the request
+  }
+
+  val simUtils = OtplessSimUtils(context.applicationContext, tracker)
+  // On failure, sna_exchange_failed carries a "category" from classifySnaError
+  // (DNS_RESOLUTION, CLEARTEXT_BLOCKED, TLS_ERROR, TIMEOUT, CONNECT_FAILED, ...).
+  ```
+
+  ```swift iOS
+  // Optional. SnaTracker is AnyObject, so implement it on a class. onEvent(name, attrs)
+  // fires for sna_hop_started, sna_hop_completed, sna_redirect, sna_exchange_failed.
+  // attrs never contain the full URL or phone number. May be called off the main thread.
+  final class LogTracker: SnaTracker {
+      func onEvent(_ name: String, _ attrs: [String: Any]) {
+          print("otpless-sna \(name) \(attrs)")
+      }
+  }
+
+  let simUtils = OtplessSimUtils(tracker: LogTracker())
+  // On failure, sna_exchange_failed carries a "category" from classifySnaError
+  // (DNS_RESOLUTION, TLS_ERROR, TIMEOUT, CONNECT_FAILED, ...; no CLEARTEXT_BLOCKED on iOS).
+  ```
+</CodeGroup>
+
+Never log full URLs or the phone number: the SMV URL carries verification tokens. Full code: `SnaTelemetry.kt` / `SnaTelemetry.swift`.
+
+**Going deeper (production).** For richer observability on Android, add an OkHttp `EventListener` to the client: it reports DNS resolution (including which IP family each hop resolved to), connect start and failure, and call failures, before the HTTP response arrives. iOS cannot match it, since `Network.framework` does not expose DNS or the connect phase at that level. Add the listener only if you need this Android detail; without it you still get the failure category from `classifySnaError`.
+
+## Edge cases
+
+| Situation | What to do |
+| --- | --- |
+| Wi-Fi on during SNA | Expected. The pinning routes the request over cellular even while Wi-Fi is active. Do not ask the user to turn Wi-Fi off. |
+| Mobile data off, airplane mode, or no SIM | The check returns `false`. Skip SNA and fall back (OTP, WhatsApp). |
+| Dual SIM | The data SIM authenticates. The number you verify must belong to the data SIM. A mismatch is the most common failure. |
+| `getDataSimDetail` empty (Android) | SIM not ready (booting, PIN-locked). Omit `mcc`/`mnc`. Do not send empty strings. |
+| iOS MCC/MNC | Never available (`CTCarrier` is deprecated). Omit the fields. |
+| OEM hides cellular under Wi-Fi (Samsung and others) | The tiered check (`isCellularDataUsable`) handles this with a probe. |
+| VPN active | A device-wide VPN can reroute the request off the cellular path and break carrier identification. Fall back to OTP. |
+| Roaming | The serving network differs from the home network, so support depends on the carrier. Expect failures and fall back. |
+| eSIM | Works the same as a physical SIM. |
+| User leaves mid-flight | Call `clean()`. Guard your result callback so it does not act on a dismissed screen. |
+
+## Testing
+
+Test on real devices with real SIMs. Emulators and simulators have no cellular interface and always fail the pinning.
+
+- Wi-Fi off, data on: the full flow completes.
+- Wi-Fi on (the important case): the flow still completes over cellular.
+- Data off or airplane mode: the check gates the flow and the fallback runs.
+- Dual SIM, number is the data SIM: succeeds. Number is the other SIM: fails cleanly.
+- Cancel mid-flight with `clean()`, then retry: no crash, the retry works.
+- Timeout against an unreachable host: an error within about 15 seconds, and on Android normal routing is restored after the failed call.
+- Each carrier you support: redirect chains differ.
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| `Failed to switch on mobile data` (Android) | Data toggle off, no signal, or the 5-second network acquisition timed out. |
+| `Operation exceeded NNNms` (iOS) | The carrier endpoint did not respond in time. Check reachability or raise the timeout. |
+| DNS error / `UnknownHostException` | The host did not resolve under the chosen family. Use `ALL`, or DNS failed on the cellular path. |
+| Fails partway through the redirect chain | IPv4/IPv6 mix across hops. Force one family (see [Force IPv4 or IPv6](#force-ipv4-or-ipv6)). |
+| Works in a browser, fails in the app (iOS) | A redirect hit a cleartext host with no ATS exception. Add the host to `Info.plist`. |
+| Android `CleartextNotPermitted` | Missing `network_security_config.xml` entry for that host. |
+| Other app requests slow after SNA (Android) | The process is still bound to cellular. `bindProcessToNetwork(null)` must run in a `finally`. |
+| The next attempt hangs | The previous exchange still holds the single in-flight slot. Call `clean()` to cancel it before starting a new one. |
+| Fetch returned `200` but verification failed | The verdict is server-side. Confirm with the [Status API](/api-reference/endpoint/sign-in/sna/status). |
+
+## Sample apps
+
+Runnable native samples with the full code for everything above.
+
+<Columns cols={2}>
+  <Card title="Android sample" href="https://github.com/otpless-tech/otpless-sna-client-android" icon="fa-brands:android">
+    Kotlin. Copy the `com.otpless.simutils` package (everything except `sample/`), the manifest permissions, and `network_security_config.xml`.
+  </Card>
+
+  <Card title="iOS sample" href="https://github.com/otpless-tech/otpless-sna-client-ios" icon="fa-brands:apple">
+    Swift. Copy the `OtplessSimUtils/` folder and add the ATS host exceptions to `Info.plist`.
+  </Card>
+</Columns>
+
+<Callout kind="alert">
+  The samples call `/auth/v1/initiate/sna` from the app for the demo only. In a real app, call Initiate and Status from your backend. Never ship `clientId` or `clientSecret` in an app.
+</Callout>
+
+## Related references
+
+<Columns cols={2}>
+  <Card title="SNA Overview" href="/api-reference/endpoint/sign-in/sna/overview" icon="book-open">
+    Integration model and full end-to-end flow.
+  </Card>
+
+  <Card title="Initiate SNA" href="/api-reference/endpoint/sign-in/sna/initiate-sna" icon="play">
+    Create a transaction and get the SMV URL (`POST /auth/v1/initiate/sna`).
+  </Card>
+
+  <Card title="Check SNA status" href="/api-reference/endpoint/sign-in/sna/status" icon="circle-check">
+    Fetch the final result (`POST /auth/v1/status`). This is the source of truth.
+  </Card>
+
+  <Card title="SNA Webhook" href="/api-reference/endpoint/sign-in/sna/webhook" icon="lucide:webhook">
+    Webhook event reference and payload structure.
+  </Card>
+</Columns>

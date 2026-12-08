@@ -1,0 +1,52 @@
+---
+title: OAuth Authentication
+description: This endpoint initiates an WhatsApp OAuth authentication flow using the specified channel.
+metaTitle: OAuth Authentication - OTPLESS
+openapi: api-reference/eef1ea2f4ac61a13dad4933856801cbf13f35b3c56094a42b9916e3f939c7af7.json POST /auth/v1/initiate/oauth
+---
+
+<Expandable title="💡 What is OAuth?">
+  In OAuth  users can authenticate via multiple OAuth-enabled channels. The process completes when the code returned in the `redirectURI` is used in Verify Code API to authenticate the user.
+</Expandable>
+
+<Expandable title="💡 What all channels are supported in OAuth flow?">
+  The channels supported in the OAuth flow for OTPless are:
+
+  - WHATSAPP
+  - TWITTER
+  - GOOGLE
+  - APPLE
+  - LINKEDIN
+  - MICROSOFT
+  - FACEBOOK
+  - INSTAGRAM
+  - LINE
+  - SLACK
+  - DROPBOX
+  - GITHUB
+  - BITBUCKET
+  - ATLASSIAN
+  - LINEAR
+  - GITLAB
+  - TIKTOK
+  - TWITCH
+  - TELEGRAM
+  - HUBSPOT
+  - NOTION
+  - BOX
+  - XERO
+</Expandable>
+
+<Expandable title="💡 How to verify an OAuth Request?">
+  In case of `OAuth`, extract the `code` parameter from the redirect URI and use the Verify Code API to authenticate the user.
+</Expandable>
+
+<Expandable title="💡 What's Redirect URI?">
+  It is the URL where the user will be redirected after completing the OAuth flow with appended param `code` and its value.
+  [Know more](/knowledge-base/redirect-uri)
+</Expandable>
+
+<Callout kind="alert">
+  This API is accessible exclusively to users subscribed to the OTPless Pro plan.
+  Ensure you have an active [OTPless Pro Plan](https://otpless.com/dashboard/customer/connectors/OTPLESS_PRO) subscription to utilize this feature.
+</Callout>

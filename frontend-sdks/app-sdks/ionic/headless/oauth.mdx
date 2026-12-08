@@ -1,0 +1,182 @@
+---
+title: Headless - Social Auth
+description: Welcome to the Social Auth integration guide! Follow these steps to send and verify phone and email using the OTPLESS Headless SDK.
+metaTitle: Headless - Social Auth - OTPLESS
+---
+
+## Prerequisites
+
+1. Make sure you have followed the [SDK Setup Guide](/frontend-sdks/app-sdks/android/legacy/headless/intro) before starting with this document.
+2. Ensure you have admin access to the OTPless Account.
+
+## Configure OAuth platforms on Dashboard
+
+1. Log in to the OTPless dashboard with your registered email ID.
+2. Go to [**Configure Channel**](https://otpless.com/dashboard/customer/channels).
+3. Enable the channels from list of social Auth.
+
+<Callout kind="alert">
+  **Important:** Don’t forget to save and publish the configuration.
+</Callout>
+
+## Step 1: Initiate Social Auth
+
+To initiate Social Auth for phone number or email verification
+
+**Request**
+
+<CodeGroup>
+  ```javascript Code
+  let headlessRequest = { channelType: channelType.toUpperCase() };
+  await manager.startHeadless(headlessRequest);
+  ```
+
+  ```javascript Example
+  let headlessRequest = { channelType: "WHATSAPP" };
+  await manager.startHeadless(headlessRequest);
+  ```
+</CodeGroup>
+
+**Enums for social auth**
+
+```json
+[
+  "WHATSAPP",
+  "GMAIL",
+  "APPLE",
+  "LINKEDIN",
+  "MICROSOFT",
+  "FACEBOOK",
+  "SLACK",
+  "TWITTER",
+  "DISCORD",
+  "LINE",
+  "LINEAR",
+  "NOTION",
+  "TWITCH",
+  "GITHUB",
+  "BITBUCKET",
+  "ATLASSIAN",
+  "GITLAB",
+  "TRUE_CALLER"
+]
+```
+
+**Response**
+
+<CodeGroup>
+  ```json Example
+  {
+    "statusCode": 200,
+    "success": true,
+    "response": {
+      "channel": "OAuth",
+      "channelType": "WHATSAPP",
+      "requestId": "xxxxxxxxxxxxxxxx"
+    }
+  }
+  ```
+
+  ```json Schema
+  {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "statusCode": {
+      "type": "integer"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "enum": ["OAuth"]
+        },
+        "channelType": {
+          "type": "string",
+          "enum": [
+            "WHATSAPP",
+            "GMAIL",
+            "APPLE",
+            "LINKEDIN",
+            "MICROSOFT",
+            "FACEBOOK",
+            "SLACK",
+            "TWITTER",
+            "DISCORD",
+            "LINE",
+            "LINEAR",
+            "NOTION",
+            "TWITCH",
+            "GITHUB",
+            "BITBUCKET",
+            "ATLASSIAN",
+            "GITLAB",
+            "TRUE_CALLER"
+          ]
+        },
+        "requestId": {
+          "type": "string"
+        }
+      },
+      "required": ["channel", "channelType", "requestId"]
+    }
+  },
+  "required": ["statusCode", "success", "response"]
+  }
+  ```
+</CodeGroup>
+
+## Step 2: Get Auth Token
+
+Awesome! You’ve completed the client-side integration. Now, after the User identity is verified with social platform, you’ll get a callback with the `ONETAP` response containing the **token**. You’ll need to parse the token from the response JSON.
+
+**Sample Callback JSON**
+
+```json
+{
+  "responseType": "ONETAP",
+  "statusCode": 200,
+  "response": {
+    "status": "SUCCESS",
+    "token": "unique_token_here",
+    "userId": "unique_user_id_here",
+    "timestamp": "ISO_timestamp_here",
+    "identities": [
+      {
+        "identityType": "MOBILE",
+        "identityValue": "919899038845",
+        "channel": "WHATSAPP",
+        "methods": [
+          "WHATSAPP"
+        ],
+        "name": "Satyam Nathani",
+        "verified": true,
+        "verifiedAt": "2024-08-05T14:02:57Z"
+      }
+    ],
+    "idToken": "jwt_token",
+    "network": {
+      "ip": "127.0.0.1",
+      "timezone": "Asia/Kolkata",
+      "ipLocation": {}
+    },
+    "deviceInfo":{},
+    "sessionInfo":{},
+    "firebaseInfo":{}
+  }
+}
+```
+
+<Callout kind="tip">
+  You can view a complete sample response [`here`](/frontend-sdks/references/sample-response-OAUTH)
+</Callout>
+
+## 🏁 Check Point : Verify Auth Token
+
+Once you have retrieved the token, send it to your backend and call the verify token API.
+
+[Verify Token API →](/api-reference/endpoint/verifytoken/verify-token-with-secure-data)

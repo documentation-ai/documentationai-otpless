@@ -1,153 +1,2175 @@
 {
-  "name": "Starter Kit",
+  "name": "OTPLESS",
+  "initialRoute": "introduction",
+  "template": "classic",
+  "icons": {
+    "library": "fontawesome"
+  },
   "colors": {
     "light": {
-      "brand": "#F97316"
+      "brand": "#2759cd"
     },
     "dark": {
-      "brand": "#FDBA74"
+      "brand": "#8db0fb"
     }
   },
+  "background": {
+    "color": {
+      "light": "#f9f9f9",
+      "dark": "#0c101f"
+    },
+    "decoration": "gradient"
+  },
+  "logo-light": "https://mintcdn.com/otpless-96/_aEz_FhlLI0izHsE/logo/otpless-dark.svg?fit=max&auto=format&n=_aEz_FhlLI0izHsE&q=85&s=c211521d204eaa2c4148109d50d19edd",
+  "logo-dark": "https://mintcdn.com/otpless-96/_aEz_FhlLI0izHsE/logo/otpless-light.svg?fit=max&auto=format&n=_aEz_FhlLI0izHsE&q=85&s=3fd27e254b68526fa18064c62467b18a",
+  "favicon": "https://mintcdn.com/otpless-96/_aEz_FhlLI0izHsE/favicon.svg?fit=max&auto=format&n=_aEz_FhlLI0izHsE&q=85&s=b0f8f3a3e4b70cf463375510df120336",
+  "navbar": {
+    "actions": {
+      "primary": {
+        "title": "Sign in",
+        "link": "https://otpless.com/dashboard"
+      },
+      "links": [
+        {
+          "title": "Contact Support",
+          "link": "https://otpless.com/support"
+        }
+      ]
+    }
+  },
+  "customCss": [
+    {
+      "src": "styles/migration.css"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/docs/introduction",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/docs/prerequisites",
+      "destination": "/prerequisites"
+    },
+    {
+      "source": "/docs/get-started/quick-start",
+      "destination": "/get-started/quick-start"
+    },
+    {
+      "source": "/docs/quick-start",
+      "destination": "/quick-start"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/new/headless/intro",
+      "destination": "/frontend-sdks/app-sdks/android/new/headless/intro"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/cmp/headless/intro",
+      "destination": "/frontend-sdks/app-sdks/cmp/headless/intro"
+    },
+    {
+      "source": "/docs/api-reference/introduction",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/docs/knowledge-base/redirect-uri",
+      "destination": "/knowledge-base/redirect-uri"
+    },
+    {
+      "source": "/docs/knowledge-base/webhook",
+      "destination": "/knowledge-base/webhook"
+    },
+    {
+      "source": "/docs/knowledge-base/id_token",
+      "destination": "/knowledge-base/id-token"
+    },
+    {
+      "source": "/docs/knowledge-base/signup-signin-configuration",
+      "destination": "/knowledge-base/signup-signin-configuration"
+    },
+    {
+      "source": "/docs/knowledge-base/biometric-auth",
+      "destination": "/knowledge-base/biometric-auth"
+    },
+    {
+      "source": "/docs/knowledge-base/sna-web",
+      "destination": "/knowledge-base/sna-web"
+    },
+    {
+      "source": "/docs/knowledge-base/smart-authentication",
+      "destination": "/knowledge-base/smart-authentication"
+    },
+    {
+      "source": "/docs/knowledge-base/whatsapp-authentication",
+      "destination": "/knowledge-base/whatsapp-authentication"
+    },
+    {
+      "source": "/docs/api-reference/error_codes",
+      "destination": "/api-reference/error-codes"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/intro",
+      "destination": "/frontend-sdks/app-sdks/android/intro"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/ionic/intro",
+      "destination": "/frontend-sdks/app-sdks/ionic/intro"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/messaging/whatsapp/send",
+      "destination": "/api-reference/endpoint/messaging/whatsapp/send"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/pre-built-ui",
+      "destination": "/frontend-sdks/app-sdks/android/pre-built-ui"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/ionic/pre-built-ui",
+      "destination": "/frontend-sdks/app-sdks/ionic/pre-built-ui"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/call-approval/request-status",
+      "destination": "/api-reference/endpoint/sign-in/call-approval/request-status"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/otplink/send-otplink-phone",
+      "destination": "/api-reference/endpoint/sign-in/otplink/send-otplink-phone"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/otplink/send-otplink-email",
+      "destination": "/api-reference/endpoint/sign-in/otplink/send-otplink-email"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/call-approval/call-approval",
+      "destination": "/api-reference/endpoint/sign-in/call-approval/call-approval"
+    },
+    {
+      "source": "/docs/knowledge-base/auto-read-otp",
+      "destination": "/knowledge-base/auto-read-otp"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/oauth/oauth",
+      "destination": "/api-reference/endpoint/sign-in/oauth/oauth"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/truecaller/abcdefgh",
+      "destination": "/api-reference/endpoint/sign-in/truecaller/abcdefgh"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/whatsapp/whatsapp-oauth",
+      "destination": "/api-reference/endpoint/sign-in/whatsapp/whatsapp-oauth"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/loginpage/intro",
+      "destination": "/frontend-sdks/app-sdks/android/loginpage/intro"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/new/connect/connect-android-js",
+      "destination": "/frontend-sdks/app-sdks/android/new/connect/connect-android-js"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/new/snippets/prerequisites",
+      "destination": "/frontend-sdks/app-sdks/android/new/snippets/prerequisites"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/new/snippets/request-id-generation",
+      "destination": "/frontend-sdks/app-sdks/android/new/snippets/request-id-generation"
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/headless-v5",
+      "destination": "/frontend-sdks/web-sdks/headless-v5"
+    },
+    {
+      "source": "/docs/knowledge-base/autoread-sdk",
+      "destination": "/knowledge-base/autoread-sdk"
+    },
+    {
+      "source": "/docs/knowledge-base/bulk-sms",
+      "destination": "/knowledge-base/bulk-sms"
+    },
+    {
+      "source": "/docs/knowledge-base/cost-optimization/relogin-cost-optimization",
+      "destination": "/knowledge-base/cost-optimization/relogin-cost-optimization"
+    },
+    {
+      "source": "/docs/knowledge-base/knowledge-stack",
+      "destination": "/knowledge-base/knowledge-stack"
+    },
+    {
+      "source": "/docs/knowledge-base/otpless-cct-dev-guide",
+      "destination": "/knowledge-base/otpless-cct-dev-guide"
+    },
+    {
+      "source": "/docs/knowledge-base/pro-plan-activation",
+      "destination": "/knowledge-base/pro-plan-activation"
+    },
+    {
+      "source": "/docs/knowledge-base/secure-sdk/otpless-secure",
+      "destination": "/knowledge-base/secure-sdk/otpless-secure"
+    },
+    {
+      "source": "/docs/knowledge-base/secure-sdk/secure-sdk-signal",
+      "destination": "/knowledge-base/secure-sdk/secure-sdk-signal"
+    },
+    {
+      "source": "/docs/knowledge-base/smart-auth",
+      "destination": "/knowledge-base/smart-auth"
+    },
+    {
+      "source": "/docs/knowledge-base/sna-api",
+      "destination": "/knowledge-base/sna-api"
+    },
+    {
+      "source": "/docs/knowledge-base/sna/auth-terminated-callback",
+      "destination": "/knowledge-base/sna/auth-terminated-callback"
+    },
+    {
+      "source": "/docs/knowledge-base/sna/sna-101",
+      "destination": "/knowledge-base/sna/sna-101"
+    },
+    {
+      "source": "/docs/knowledge-base/webhook-v2",
+      "destination": "/knowledge-base/webhook-v2"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android",
+      "destination": "/frontend-sdks/app-sdks/android/new/headless/intro",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/new/headless",
+      "destination": "/frontend-sdks/app-sdks/android/new/headless/intro",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/cmp/headless",
+      "destination": "/frontend-sdks/app-sdks/cmp/headless/intro",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/flutter",
+      "destination": "/frontend-sdks/app-sdks/flutter/new/headless",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/ios",
+      "destination": "/frontend-sdks/app-sdks/ios/new/headless/headless",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/react-native",
+      "destination": "/frontend-sdks/app-sdks/react-native/new/headless/headless",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/react-native/new/headless",
+      "destination": "/frontend-sdks/app-sdks/react-native/new/headless/headless",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/angular",
+      "destination": "/frontend-sdks/web-sdks/angular/headless",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/flutter-web",
+      "destination": "/frontend-sdks/web-sdks/flutter-web/headless",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/react",
+      "destination": "/frontend-sdks/web-sdks/react/headless",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/vue",
+      "destination": "/frontend-sdks/web-sdks/vue/headless",
+      "statusCode": 307
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/new/references/:slug*",
+      "destination": "/frontend-sdks/app-sdks/android/new/references/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/cmp/headless/references/:slug*",
+      "destination": "/frontend-sdks/app-sdks/cmp/headless/references/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/ionic/headless/:slug*",
+      "destination": "/frontend-sdks/app-sdks/ionic/headless/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/ionic/references/:slug*",
+      "destination": "/frontend-sdks/app-sdks/ionic/references/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/javascript/:slug*",
+      "destination": "/frontend-sdks/web-sdks/javascript/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/react/:slug*",
+      "destination": "/frontend-sdks/web-sdks/react/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/angular/:slug*",
+      "destination": "/frontend-sdks/web-sdks/angular/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/vue/:slug*",
+      "destination": "/frontend-sdks/web-sdks/vue/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/web-sdks/flutter-web/:slug*",
+      "destination": "/frontend-sdks/web-sdks/flutter-web/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/references/:slug*",
+      "destination": "/frontend-sdks/references/:slug*"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/verifytoken/:slug*",
+      "destination": "/api-reference/endpoint/verifytoken/:slug*"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/telecom/:slug*",
+      "destination": "/api-reference/endpoint/telecom/:slug*"
+    },
+    {
+      "source": "/docs/server-initiated-auth/:slug*",
+      "destination": "/server-initiated-auth/:slug*"
+    },
+    {
+      "source": "/docs/sna/:slug*",
+      "destination": "/sna/:slug*"
+    },
+    {
+      "source": "/docs/device-fingerprint/:slug*",
+      "destination": "/device-fingerprint/:slug*"
+    },
+    {
+      "source": "/docs/knowledge-base/session-management/:slug*",
+      "destination": "/knowledge-base/session-management/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/ios/:slug*",
+      "destination": "/frontend-sdks/app-sdks/ios/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/react-native/:slug*",
+      "destination": "/frontend-sdks/app-sdks/react-native/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/flutter/:slug*",
+      "destination": "/frontend-sdks/app-sdks/flutter/:slug*"
+    },
+    {
+      "source": "/docs/knowledge-base/connectors/:slug*",
+      "destination": "/knowledge-base/connectors/:slug*"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/otp/:slug*",
+      "destination": "/api-reference/endpoint/sign-in/otp/:slug*"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/magiclink/:slug*",
+      "destination": "/api-reference/endpoint/sign-in/magiclink/:slug*"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/session-management/:slug*",
+      "destination": "/api-reference/endpoint/session-management/:slug*"
+    },
+    {
+      "source": "/docs/api-reference/endpoint/sign-in/sna/:slug*",
+      "destination": "/api-reference/endpoint/sign-in/sna/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/legacy/headless/:slug*",
+      "destination": "/frontend-sdks/app-sdks/android/legacy/headless/:slug*"
+    },
+    {
+      "source": "/docs/frontend-sdks/app-sdks/android/legacy/references/:slug*",
+      "destination": "/frontend-sdks/app-sdks/android/legacy/references/:slug*"
+    },
+    {
+      "source": "/docs/knowledge-base/passkey/:slug*",
+      "destination": "/knowledge-base/passkey/:slug*"
+    }
+  ],
   "navigation": {
     "tabs": [
       {
-        "tab": "Documentation",
-        "icon": "book",
+        "tab": "Home",
         "groups": [
           {
-            "group": "Start Here",
-            "icon": "rocket",
+            "group": "Get Started",
             "pages": [
               {
+                "show-toc": false,
+                "content-width": "wide",
                 "title": "Introduction",
                 "path": "introduction",
-                "icon": "home"
+                "icon": "lucide:star"
               },
               {
-                "title": "Quickstart",
-                "path": "quickstart",
-                "icon": "zap"
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Prerequisites",
+                "path": "prerequisites",
+                "icon": "lucide:file-text"
               },
               {
-                "title": "Components",
-                "path": "components",
-                "icon": "code"
+                "title": "Quick Start",
+                "path": "get-started/quick-start",
+                "icon": "lucide:zap"
               }
-            ]
-          },
+            ],
+            "icon": "lucide:rocket"
+          }
+        ],
+        "icon": "lucide:house"
+      },
+      {
+        "tab": "Frontend SDKs",
+        "groups": [
           {
-            "group": "Components",
-            "icon": "layers",
+            "group": "Get Started",
             "pages": [
               {
-                "title": "Images",
-                "path": "components/images",
-                "icon": "image"
-              },
-              {
-                "title": "Cards",
-                "path": "components/cards",
-                "icon": "square"
-              },
-              {
-                "title": "Code",
-                "path": "components/code",
-                "icon": "code"
-              },
-              {
-                "title": "Callouts",
-                "path": "components/callouts",
-                "icon": "message-square"
-              },
-              {
-                "title": "Steps",
-                "path": "components/steps",
-                "icon": "list-ordered"
-              },
-              {
-                "title": "Tabs",
-                "path": "components/tabs",
-                "icon": "columns"
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Quick Start",
+                "path": "quick-start",
+                "icon": "lucide:zap"
               }
-            ]
+            ],
+            "icon": "lucide:rocket"
+          },
+          {
+            "group": "Native/Mobile SDKs",
+            "pages": [
+              {
+                "group": "Android",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "show-toc": false,
+                    "content-width": "wide",
+                    "title": "Integration",
+                    "path": "frontend-sdks/app-sdks/android/new/headless/intro"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "title": "Migration Guide",
+                        "path": "frontend-sdks/app-sdks/android/new/references/migration",
+                        "icon": "lucide:arrow-right-left"
+                      },
+                      {
+                        "title": "SDK Callback Flow",
+                        "path": "frontend-sdks/app-sdks/android/new/references/sdk-callback-flow",
+                        "icon": "lucide:package"
+                      },
+                      {
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/app-sdks/android/new/references/custom-headless",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "SDK Variants",
+                        "path": "frontend-sdks/app-sdks/android/new/references/sdk-variants",
+                        "icon": "lucide:package"
+                      },
+                      {
+                        "title": "Google Phone Hint",
+                        "path": "frontend-sdks/app-sdks/android/new/references/google-phone-hint",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "SSL Pinning",
+                        "path": "frontend-sdks/app-sdks/android/new/references/ssl-pinning",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "SIM Binding",
+                        "path": "frontend-sdks/app-sdks/android/new/references/sim-binding",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "Device-Bound Background Authentication",
+                        "path": "frontend-sdks/app-sdks/android/new/references/device-bound-background-auth",
+                        "icon": "lucide:key"
+                      },
+                      {
+                        "title": "Changelog - Full Native SDK",
+                        "path": "frontend-sdks/app-sdks/android/new/references/changelog",
+                        "icon": "lucide:clock"
+                      },
+                      {
+                        "title": "Changelog - Lite Native SDK",
+                        "path": "frontend-sdks/app-sdks/android/new/references/changelog-lite",
+                        "icon": "lucide:clock"
+                      },
+                      {
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/app-sdks/android/new/references/error-codes",
+                        "icon": "lucide:circle-alert"
+                      },
+                      {
+                        "title": "Integrate Facebook & Google SDKs",
+                        "path": "frontend-sdks/app-sdks/android/new/references/sdklogin",
+                        "icon": "lucide:package"
+                      },
+                      {
+                        "title": "Integrate Native Truecaller SDK",
+                        "path": "frontend-sdks/app-sdks/android/new/references/truecaller-sdk",
+                        "icon": "lucide:package"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/app-sdks/android/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/app-sdks/android/pre-built-ui"
+                  },
+                  {
+                    "group": "Connect",
+                    "pages": [
+                      {
+                        "title": "Introduction",
+                        "path": "frontend-sdks/app-sdks/android/new/connect/connect-android-js",
+                        "icon": "lucide:star"
+                      }
+                    ],
+                    "icon": "lucide:plug"
+                  },
+                  {
+                    "group": "Snippets",
+                    "pages": [
+                      {
+                        "title": "Prerequisites",
+                        "path": "frontend-sdks/app-sdks/android/new/snippets/prerequisites"
+                      },
+                      {
+                        "title": "Generate RequestId",
+                        "path": "frontend-sdks/app-sdks/android/new/snippets/request-id-generation",
+                        "openapi": "api-reference/e507acf9a37a53fc5c18276241520bf7c147b272eed8d1fe0c9bea81ba14013f.json POST /auth/v1/webauthn",
+                        "method": "POST"
+                      }
+                    ],
+                    "icon": "lucide:puzzle"
+                  }
+                ],
+                "icon": "lucide:smartphone"
+              },
+              {
+                "group": "iOS",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Integration",
+                    "path": "frontend-sdks/app-sdks/ios/new/headless/headless"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "title": "Migration Guide",
+                        "path": "frontend-sdks/app-sdks/ios/new/references/migration",
+                        "icon": "lucide:arrow-right-left"
+                      },
+                      {
+                        "title": "SDK Callback Flow",
+                        "path": "frontend-sdks/app-sdks/ios/new/references/sdk-callback-flow",
+                        "icon": "lucide:package"
+                      },
+                      {
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/app-sdks/ios/new/references/custom-headless",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "SSL Pinning",
+                        "path": "frontend-sdks/app-sdks/ios/new/references/ssl-pinning",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "Changelog",
+                        "path": "frontend-sdks/app-sdks/ios/new/references/changelog",
+                        "icon": "lucide:clock"
+                      },
+                      {
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/app-sdks/ios/new/references/error-codes",
+                        "icon": "lucide:circle-alert"
+                      },
+                      {
+                        "title": "Integrate Facebook, Apple & Google SDKs",
+                        "path": "frontend-sdks/app-sdks/ios/new/references/sdklogin",
+                        "icon": "lucide:package"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/app-sdks/ios/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/app-sdks/ios/pre-built-ui"
+                  },
+                  {
+                    "title": "OtplessSwiftConnect SDK Integration",
+                    "path": "frontend-sdks/app-sdks/ios/connect"
+                  }
+                ],
+                "icon": "lucide:smartphone"
+              },
+              {
+                "group": "Flutter",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Integration",
+                    "path": "frontend-sdks/app-sdks/flutter/new/headless"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/app-sdks/flutter/new/references/custom-headless",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "SDK Callback Flow",
+                        "path": "frontend-sdks/app-sdks/flutter/new/references/sdk-callback-flow",
+                        "icon": "lucide:package"
+                      },
+                      {
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/app-sdks/flutter/new/references/error-codes",
+                        "icon": "lucide:circle-alert"
+                      },
+                      {
+                        "title": "Silent Network Authentication",
+                        "path": "frontend-sdks/app-sdks/flutter/new/references/silent-network-authentication",
+                        "icon": "lucide:key"
+                      },
+                      {
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "Changelog",
+                        "path": "frontend-sdks/app-sdks/flutter/new/references/changelog",
+                        "icon": "lucide:clock"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/app-sdks/flutter/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/app-sdks/flutter/pre-built-ui"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/app-sdks/flutter/pre-built-ui-legacy"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "React Native",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Integration",
+                    "path": "frontend-sdks/app-sdks/react-native/new/headless/headless"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/app-sdks/react-native/new/references/custom-headless",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "SDK Callback Flow",
+                        "path": "frontend-sdks/app-sdks/react-native/new/references/sdk-callback-flow",
+                        "icon": "lucide:package"
+                      },
+                      {
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/app-sdks/react-native/new/references/error-codes",
+                        "icon": "lucide:circle-alert"
+                      },
+                      {
+                        "title": "Silent Network Authentication",
+                        "path": "frontend-sdks/app-sdks/react-native/new/references/silent-network-authentication",
+                        "icon": "lucide:key"
+                      },
+                      {
+                        "title": "Truecaller SDK",
+                        "path": "frontend-sdks/app-sdks/react-native/new/references/truecaller-sdk",
+                        "icon": "lucide:package"
+                      },
+                      {
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "Changelog - Standard",
+                        "path": "frontend-sdks/app-sdks/react-native/new/references/changelog",
+                        "icon": "lucide:clock"
+                      },
+                      {
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "Changelog - Lite",
+                        "path": "frontend-sdks/app-sdks/react-native/new/references/changelog-lite",
+                        "icon": "lucide:clock"
+                      },
+                      {
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "Changelog - Turbo RN",
+                        "path": "frontend-sdks/app-sdks/react-native/new/references/changelog-turbo",
+                        "icon": "lucide:clock"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/app-sdks/react-native/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/app-sdks/react-native/pre-built-ui"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/app-sdks/react-native/pre-built-ui-legacy"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "Compose Multiplatform",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Integration",
+                    "path": "frontend-sdks/app-sdks/cmp/headless/intro"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/app-sdks/cmp/headless/references/custom-headless",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "SDK Callback Flow",
+                        "path": "frontend-sdks/app-sdks/cmp/headless/references/sdk-callback-flow",
+                        "icon": "lucide:package"
+                      },
+                      {
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/app-sdks/cmp/headless/references/error-codes",
+                        "icon": "lucide:circle-alert"
+                      },
+                      {
+                        "title": "Silent Network Authentication",
+                        "path": "frontend-sdks/app-sdks/cmp/headless/references/silent-network-authentication",
+                        "icon": "lucide:key"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "Ionic",
+                "pages": [
+                  {
+                    "group": "Integration",
+                    "pages": [
+                      {
+                        "icon": "code",
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "SDK Setup",
+                        "path": "frontend-sdks/app-sdks/ionic/headless/intro"
+                      },
+                      {
+                        "icon": "comment-dots",
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "OTP",
+                        "path": "frontend-sdks/app-sdks/ionic/headless/otp"
+                      },
+                      {
+                        "icon": "link",
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "Magic Link",
+                        "path": "frontend-sdks/app-sdks/ionic/headless/magiclink"
+                      },
+                      {
+                        "icon": "user-shield",
+                        "show-toc": false,
+                        "content-width": "wide",
+                        "title": "Social Auth",
+                        "path": "frontend-sdks/app-sdks/ionic/headless/oauth"
+                      }
+                    ],
+                    "icon": "lucide:puzzle"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "icon": "code",
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/app-sdks/ionic/references/custom-headless"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/app-sdks/ionic/references/error-codes"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "Google Phone Hint API",
+                        "path": "frontend-sdks/app-sdks/ionic/references/google-phone-hint"
+                      },
+                      {
+                        "icon": "sim-card",
+                        "title": "Sim Ejection Analysis",
+                        "path": "frontend-sdks/app-sdks/ionic/references/sim-ejection-analysis-ionic"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "Secure SDK integration",
+                        "path": "frontend-sdks/app-sdks/ionic/references/secure-sdk-ionic"
+                      },
+                      {
+                        "icon": "network-wired",
+                        "title": "Silent Network Authentication",
+                        "path": "frontend-sdks/app-sdks/ionic/references/silent-network-authentication"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/app-sdks/ionic/intro",
+                    "icon": "lucide:star"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/app-sdks/ionic/pre-built-ui",
+                    "icon": "lucide:file-text"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "Android",
+                "pages": [
+                  {
+                    "group": "Legacy",
+                    "pages": [
+                      {
+                        "group": "Headless",
+                        "pages": [
+                          {
+                            "title": "Introduction",
+                            "path": "frontend-sdks/app-sdks/android/legacy/headless/intro",
+                            "icon": "lucide:star"
+                          },
+                          {
+                            "title": "Headless - MAGIC LINK",
+                            "path": "frontend-sdks/app-sdks/android/legacy/headless/magiclink",
+                            "icon": "lucide:link"
+                          },
+                          {
+                            "title": "Headless - Social Auth",
+                            "path": "frontend-sdks/app-sdks/android/legacy/headless/oauth",
+                            "icon": "lucide:key"
+                          },
+                          {
+                            "title": "Headless - OTP",
+                            "path": "frontend-sdks/app-sdks/android/legacy/headless/otp",
+                            "icon": "lucide:file-text"
+                          }
+                        ],
+                        "icon": "lucide:folder"
+                      },
+                      {
+                        "group": "References",
+                        "pages": [
+                          {
+                            "title": "Custom Headless Request",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/custom-headless",
+                            "icon": "lucide:file-text"
+                          },
+                          {
+                            "title": "Error Codes",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/error-codes",
+                            "icon": "lucide:circle-alert"
+                          },
+                          {
+                            "title": "Google Phone Hint",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/google-phone-hint",
+                            "icon": "lucide:file-text"
+                          },
+                          {
+                            "title": "OTP Auto Read",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/otp-autoread",
+                            "icon": "lucide:file-text"
+                          },
+                          {
+                            "title": "Integrate Facebook & Google SDKs",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/sdklogin",
+                            "icon": "lucide:package"
+                          },
+                          {
+                            "title": "Secure SDK integration",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/secure-sdk-android",
+                            "icon": "lucide:package"
+                          },
+                          {
+                            "title": "Integrating Silent Network Authentication (SNA) in Android",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/silent-network-authentication",
+                            "icon": "lucide:key"
+                          },
+                          {
+                            "title": "Sim Ejection Analysis",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/sim-ejection-analysis",
+                            "icon": "lucide:file-text"
+                          },
+                          {
+                            "title": "Smart Auth Fallback",
+                            "path": "frontend-sdks/app-sdks/android/legacy/references/smart-auth-fallback",
+                            "icon": "lucide:key"
+                          }
+                        ],
+                        "icon": "lucide:folder"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "group": "Loginpage",
+                    "pages": [
+                      {
+                        "title": "Introduction",
+                        "path": "frontend-sdks/app-sdks/android/loginpage/intro",
+                        "icon": "lucide:star"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  }
+                ],
+                "icon": "lucide:smartphone"
+              },
+              {
+                "group": "Flutter",
+                "pages": [
+                  {
+                    "group": "Legacy",
+                    "pages": [
+                      {
+                        "group": "References",
+                        "pages": [
+                          {
+                            "title": "Custom Headless Request",
+                            "path": "frontend-sdks/app-sdks/flutter/legacy/references/custom-headless",
+                            "icon": "lucide:file-text"
+                          },
+                          {
+                            "title": "Error Codes",
+                            "path": "frontend-sdks/app-sdks/flutter/legacy/references/error-codes",
+                            "icon": "lucide:circle-alert"
+                          },
+                          {
+                            "title": "Google Phone Hint API",
+                            "path": "frontend-sdks/app-sdks/flutter/legacy/references/google-phone-hint",
+                            "icon": "lucide:code"
+                          },
+                          {
+                            "title": "Secure SDK integration",
+                            "path": "frontend-sdks/app-sdks/flutter/legacy/references/secure-sdk-flutter",
+                            "icon": "lucide:package"
+                          },
+                          {
+                            "title": "Integrating Silent Network Authentication (SNA) in Flutter",
+                            "path": "frontend-sdks/app-sdks/flutter/legacy/references/silent-network-authentication",
+                            "icon": "lucide:key"
+                          },
+                          {
+                            "title": "Sim Ejection Analysis",
+                            "path": "frontend-sdks/app-sdks/flutter/legacy/references/sim-ejection-analysis-flutter",
+                            "icon": "lucide:file-text"
+                          }
+                        ],
+                        "icon": "lucide:folder"
+                      },
+                      {
+                        "title": "Headless",
+                        "path": "frontend-sdks/app-sdks/flutter/legacy/headless"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "iOS",
+                "pages": [
+                  {
+                    "group": "Legacy",
+                    "pages": [
+                      {
+                        "group": "Headless",
+                        "pages": [
+                          {
+                            "title": "Headless",
+                            "path": "frontend-sdks/app-sdks/ios/legacy/headless/headless"
+                          }
+                        ],
+                        "icon": "lucide:folder"
+                      },
+                      {
+                        "group": "References",
+                        "pages": [
+                          {
+                            "title": "Custom Headless Request",
+                            "path": "frontend-sdks/app-sdks/ios/legacy/references/custom-headless",
+                            "icon": "lucide:file-text"
+                          },
+                          {
+                            "title": "Error Codes",
+                            "path": "frontend-sdks/app-sdks/ios/legacy/references/error-codes",
+                            "icon": "lucide:circle-alert"
+                          },
+                          {
+                            "title": "Integrate Facebook & Google SDKs",
+                            "path": "frontend-sdks/app-sdks/ios/legacy/references/sdklogin",
+                            "icon": "lucide:package"
+                          },
+                          {
+                            "title": "Integrating Silent Network Authentication (SNA) in iOS",
+                            "path": "frontend-sdks/app-sdks/ios/legacy/references/silent-network-authentication",
+                            "icon": "lucide:key"
+                          }
+                        ],
+                        "icon": "lucide:folder"
+                      },
+                      {
+                        "title": "Pre-Built UI Legacy",
+                        "path": "frontend-sdks/app-sdks/ios/legacy/pre-built-ui-legacy"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  }
+                ],
+                "icon": "lucide:smartphone"
+              },
+              {
+                "group": "React Native",
+                "pages": [
+                  {
+                    "group": "Legacy",
+                    "pages": [
+                      {
+                        "group": "References",
+                        "pages": [
+                          {
+                            "title": "Custom Headless Request",
+                            "path": "frontend-sdks/app-sdks/react-native/legacy/references/custom-headless",
+                            "icon": "lucide:file-text"
+                          },
+                          {
+                            "title": "Error Codes",
+                            "path": "frontend-sdks/app-sdks/react-native/legacy/references/error-codes",
+                            "icon": "lucide:circle-alert"
+                          },
+                          {
+                            "title": "Google Phone Hint API",
+                            "path": "frontend-sdks/app-sdks/react-native/legacy/references/google-phone-hint",
+                            "icon": "lucide:code"
+                          },
+                          {
+                            "title": "Secure SDK integration",
+                            "path": "frontend-sdks/app-sdks/react-native/legacy/references/secure-sdk-react-native",
+                            "icon": "lucide:package"
+                          },
+                          {
+                            "title": "Integrating Silent Network Authentication (SNA) in React Native",
+                            "path": "frontend-sdks/app-sdks/react-native/legacy/references/silent-network-authentication",
+                            "icon": "lucide:key"
+                          },
+                          {
+                            "title": "Sim Ejection Analysis",
+                            "path": "frontend-sdks/app-sdks/react-native/legacy/references/sim-ejection-analysis-react-native",
+                            "icon": "lucide:file-text"
+                          }
+                        ],
+                        "icon": "lucide:folder"
+                      },
+                      {
+                        "title": "Headless",
+                        "path": "frontend-sdks/app-sdks/react-native/legacy/headless"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  }
+                ],
+                "icon": "lucide:folder"
+              }
+            ],
+            "icon": "lucide:smartphone"
+          },
+          {
+            "group": "Web SDKs",
+            "pages": [
+              {
+                "group": "Javascript",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Headless",
+                    "path": "frontend-sdks/web-sdks/javascript/headless"
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Secure",
+                    "path": "frontend-sdks/web-sdks/javascript/secure"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/web-sdks/javascript/references/custom-headless"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "OTP Auto Read",
+                        "path": "frontend-sdks/web-sdks/javascript/references/otp-autoread"
+                      },
+                      {
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/web-sdks/javascript/references/error-codes"
+                      },
+                      {
+                        "title": "Session Management",
+                        "path": "frontend-sdks/web-sdks/javascript/references/sessions"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/web-sdks/javascript/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/web-sdks/javascript/pre-built-ui"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "React JS",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Headless",
+                    "path": "frontend-sdks/web-sdks/react/headless"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "icon": "code",
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/web-sdks/react/references/custom-headless"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "OTP Auto Read",
+                        "path": "frontend-sdks/web-sdks/react/references/otp-autoread"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/web-sdks/react/references/error-codes"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/web-sdks/react/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/web-sdks/react/pre-built-ui"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "Angular",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Headless",
+                    "path": "frontend-sdks/web-sdks/angular/headless"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "icon": "code",
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/web-sdks/angular/references/custom-headless"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "OTP Auto Read",
+                        "path": "frontend-sdks/web-sdks/angular/references/otp-autoread"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/web-sdks/angular/references/error-codes"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/web-sdks/angular/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/web-sdks/angular/pre-built-ui"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "Vue JS",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Headless",
+                    "path": "frontend-sdks/web-sdks/vue/headless"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "icon": "code",
+                        "title": "Custom Headless Request",
+                        "path": "frontend-sdks/web-sdks/vue/references/custom-headless"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "OTP Auto Read",
+                        "path": "frontend-sdks/web-sdks/vue/references/otp-autoread"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/web-sdks/vue/references/error-codes"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/web-sdks/vue/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/web-sdks/vue/pre-built-ui"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "Flutter",
+                "pages": [
+                  {
+                    "icon": "code",
+                    "title": "Headless",
+                    "path": "frontend-sdks/web-sdks/flutter-web/headless"
+                  },
+                  {
+                    "group": "References",
+                    "pages": [
+                      {
+                        "icon": "code",
+                        "title": "Error Codes",
+                        "path": "frontend-sdks/web-sdks/flutter-web/references/error-codes"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "title": "Introduction",
+                    "path": "frontend-sdks/web-sdks/flutter-web/intro"
+                  },
+                  {
+                    "title": "Pre-Built UI",
+                    "path": "frontend-sdks/web-sdks/flutter-web/pre-built-ui"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "title": "Headless",
+                "path": "frontend-sdks/web-sdks/headless-v5"
+              }
+            ],
+            "icon": "lucide:globe"
+          },
+          {
+            "group": "References",
+            "pages": [
+              {
+                "group": "Sample Responses",
+                "pages": [
+                  {
+                    "title": "SDK Sample Response",
+                    "path": "frontend-sdks/references/sample-response",
+                    "icon": "lucide:package"
+                  },
+                  {
+                    "title": "MAGIC LINK Sample Response",
+                    "path": "frontend-sdks/references/sample-response-ML",
+                    "icon": "lucide:link"
+                  },
+                  {
+                    "title": "OTP Sample Response",
+                    "path": "frontend-sdks/references/sample-response-OTP",
+                    "icon": "lucide:code"
+                  },
+                  {
+                    "title": "OAUTH Sample Response",
+                    "path": "frontend-sdks/references/sample-response-OAUTH",
+                    "icon": "lucide:key"
+                  }
+                ],
+                "icon": "lucide:code"
+              },
+              {
+                "title": "Error Codes",
+                "path": "frontend-sdks/references/error-codes",
+                "icon": "lucide:circle-alert"
+              }
+            ],
+            "icon": "lucide:folder"
           }
-        ]
+        ],
+        "icon": "lucide:package"
       },
       {
         "tab": "API Reference",
-        "icon": "code",
+        "pages": [
+          {
+            "group": "API Documentation",
+            "pages": [
+              {
+                "title": "Introduction",
+                "path": "api-reference/introduction",
+                "icon": "lucide:star"
+              }
+            ],
+            "icon": "lucide:code"
+          },
+          {
+            "group": "Verify Frontend SDK token",
+            "pages": [
+              {
+                "method": "POST",
+                "title": "Verify token",
+                "path": "api-reference/endpoint/verifytoken/verify-token-with-secure-data",
+                "openapi": "api-reference/f9be9825e1adab2accfa3b6442e073f79846716fb7b6920dee37d039d7b09d4f.json POST /auth/v1/validate/token",
+                "icon": "lucide:key"
+              },
+              {
+                "title": "Verify ID Token",
+                "path": "api-reference/endpoint/verifytoken/id-token-validate",
+                "icon": "lucide:key"
+              },
+              {
+                "title": "Verify token (Legacy)",
+                "path": "api-reference/endpoint/verifytoken/verifytoken",
+                "openapi": "api-reference/cccc356f32fcdc87f6378fba5017a7a12a1e92905fdc04ea9f7f6b512579f500.json POST /userInfo",
+                "method": "POST",
+                "icon": "lucide:key"
+              },
+              {
+                "title": "Get SecureInfo Of User",
+                "path": "api-reference/endpoint/verifytoken/get-secure-info",
+                "openapi": "api-reference/9d8c6b5eb79e2256d041c892458ff4f6850a3ef4339ddc6cd4947bfaa6e02074.json POST /auth/v1/secure-info",
+                "method": "POST",
+                "icon": "lucide:users"
+              }
+            ],
+            "icon": "lucide:package"
+          },
+          {
+            "group": "Telecom",
+            "pages": [
+              {
+                "title": "Overview",
+                "path": "api-reference/endpoint/telecom/overview"
+              },
+              {
+                "method": "POST",
+                "title": "SIM Swap Check",
+                "path": "api-reference/endpoint/telecom/sim-swap-check",
+                "openapi": "api-reference/9f4ff880f7e6b1a8a50e8104155aed0e747e5517c5d65bb93a79014a19d83789.json POST /v1/telecom/sim-swap-check"
+              },
+              {
+                "method": "POST",
+                "title": "Call Forwarding Check",
+                "path": "api-reference/endpoint/telecom/call-forwarding-check",
+                "openapi": "api-reference/9f4ff880f7e6b1a8a50e8104155aed0e747e5517c5d65bb93a79014a19d83789.json POST /v1/telecom/call-forwarding-check"
+              },
+              {
+                "method": "POST",
+                "title": "Number Portability Check",
+                "path": "api-reference/endpoint/telecom/portability",
+                "openapi": "api-reference/9f4ff880f7e6b1a8a50e8104155aed0e747e5517c5d65bb93a79014a19d83789.json POST /v1/telecom/portability"
+              },
+              {
+                "title": "Telecom API errors",
+                "path": "api-reference/endpoint/telecom/errors"
+              }
+            ],
+            "icon": "lucide:folder"
+          },
+          {
+            "title": "Error Codes",
+            "path": "api-reference/error-codes",
+            "icon": "lucide:circle-alert"
+          },
+          {
+            "group": "Endpoint",
+            "pages": [
+              {
+                "group": "Sign in",
+                "pages": [
+                  {
+                    "group": "Otp",
+                    "pages": [
+                      {
+                        "title": "Send OTP (Phone)",
+                        "path": "api-reference/endpoint/sign-in/otp/send-otp-phone",
+                        "openapi": "api-reference/165fac8fc118464953c019a193e54e25882cd2aa17e47ddadc64cc871297ce11.json POST /v1/initiate/otp",
+                        "method": "POST"
+                      },
+                      {
+                        "title": "Send OTP (Email)",
+                        "path": "api-reference/endpoint/sign-in/otp/send-otp-email",
+                        "openapi": "api-reference/310edfd3a65c7b55ef1ea7f3e873d8ef10b25bbf6adf094656dc9fe83867f853.json POST /auth/v1/initiate/otp",
+                        "method": "POST"
+                      },
+                      {
+                        "title": "Verify OTP",
+                        "path": "api-reference/endpoint/sign-in/otp/verify",
+                        "openapi": "api-reference/409fdd6d2caaa07af7aba61ec8e5eec7c1449dcabb360fcdfc26c596cd275725.json POST /auth/v1/verify/otp",
+                        "method": "POST"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "group": "Call approval",
+                    "pages": [
+                      {
+                        "title": "Request Status",
+                        "path": "api-reference/endpoint/sign-in/call-approval/request-status",
+                        "openapi": "api-reference/059e95497dadf66f1ff05345f4ea768a9ddbc4f4de85d4d4ee337c0744afb01d.json POST /auth/v1/status",
+                        "method": "POST",
+                        "icon": "lucide:activity"
+                      },
+                      {
+                        "title": "Phone Call Approval",
+                        "path": "api-reference/endpoint/sign-in/call-approval/call-approval",
+                        "openapi": "api-reference/5f8281a7d0d3a9c9c825e85bfbd07cf800644be9b6eb032ec39856f8cae5de5d.json POST /auth/v1/initiate/voice_approval",
+                        "method": "POST",
+                        "icon": "lucide:file-text"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "group": "Otplink",
+                    "pages": [
+                      {
+                        "title": "Send OTP Link (Phone)",
+                        "path": "api-reference/endpoint/sign-in/otplink/send-otplink-phone",
+                        "openapi": "api-reference/33a32930f63e34f0ec2fe6a297bd6e46e6890aae4f3c6e4336d24d953f63f0c8.json POST /v1/initiate/otplink",
+                        "method": "POST",
+                        "icon": "lucide:link"
+                      },
+                      {
+                        "title": "Send OTP Link (Email)",
+                        "path": "api-reference/endpoint/sign-in/otplink/send-otplink-email",
+                        "openapi": "api-reference/3557bc63e91691722868382c324035729f8d85ce7e21404c695852c7af3913be.json POST /auth/v1/initiate/otplink",
+                        "method": "POST",
+                        "icon": "lucide:link"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "group": "Magiclink",
+                    "pages": [
+                      {
+                        "title": "Verify Code",
+                        "path": "api-reference/endpoint/sign-in/magiclink/verify-code",
+                        "openapi": "api-reference/0e0c370353dd047fe02f205129d9cb6dbed826cd55e00db90839fd7a93e8d595.json POST /auth/v1/verify/code",
+                        "method": "POST",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "Send Magic link (Phone)",
+                        "path": "api-reference/endpoint/sign-in/magiclink/send-magiclink-phone",
+                        "openapi": "api-reference/4a45d293d13766fa777522487202dca6555e91c988c6c467baeb3829f419c18b.json POST /auth/v1/initiate/magiclink",
+                        "method": "POST",
+                        "icon": "lucide:link"
+                      },
+                      {
+                        "title": "Send Magic link (Email)",
+                        "path": "api-reference/endpoint/sign-in/magiclink/send-magiclink-email",
+                        "openapi": "api-reference/d4201058c23b7ed6389c568bf8f040e244f1c14c81636f8afe8d78b7642efaa7.json POST /v1/initiate/magiclink",
+                        "method": "POST",
+                        "icon": "lucide:link"
+                      },
+                      {
+                        "title": "User Information",
+                        "path": "api-reference/endpoint/sign-in/magiclink/userinfo",
+                        "openapi": "api-reference/65a635247debf2f558987d98d422eef35f5d7b42c8c8867dec1ce6ad9b5f6710.json POST /v1/userinfo",
+                        "method": "POST",
+                        "icon": "lucide:users"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "group": "Oauth",
+                    "pages": [
+                      {
+                        "title": "OAuth Authentication",
+                        "path": "api-reference/endpoint/sign-in/oauth/oauth",
+                        "openapi": "api-reference/eef1ea2f4ac61a13dad4933856801cbf13f35b3c56094a42b9916e3f939c7af7.json POST /auth/v1/initiate/oauth",
+                        "method": "POST",
+                        "icon": "lucide:key"
+                      }
+                    ],
+                    "icon": "lucide:key"
+                  },
+                  {
+                    "group": "Sna",
+                    "pages": [
+                      {
+                        "title": "Client-side SNA Integration",
+                        "path": "api-reference/endpoint/sign-in/sna/client-side-sna-integration",
+                        "icon": "lucide:puzzle"
+                      },
+                      {
+                        "title": "SNA errors",
+                        "path": "api-reference/endpoint/sign-in/sna/errors",
+                        "icon": "lucide:circle-alert"
+                      },
+                      {
+                        "title": "Initiate SNA",
+                        "path": "api-reference/endpoint/sign-in/sna/initiate-sna",
+                        "openapi": "api-reference/d49df708878fddcdbb2d90ebc8cd383b75a30c0574eb20c43ad7b11a4d767ad1.json POST /auth/v1/initiate/sna",
+                        "method": "POST",
+                        "icon": "lucide:file-text"
+                      },
+                      {
+                        "title": "Overview",
+                        "path": "api-reference/endpoint/sign-in/sna/overview",
+                        "icon": "lucide:info"
+                      },
+                      {
+                        "title": "Check SNA status",
+                        "path": "api-reference/endpoint/sign-in/sna/status",
+                        "openapi": "api-reference/d49df708878fddcdbb2d90ebc8cd383b75a30c0574eb20c43ad7b11a4d767ad1.json GET /auth/v1/status",
+                        "method": "GET",
+                        "icon": "lucide:activity"
+                      },
+                      {
+                        "title": "SNA Webhook — Event Reference",
+                        "path": "api-reference/endpoint/sign-in/sna/webhook",
+                        "icon": "lucide:webhook"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "group": "Truecaller",
+                    "pages": [
+                      {
+                        "title": "Truecaller Authentication",
+                        "path": "api-reference/endpoint/sign-in/truecaller/abcdefgh",
+                        "openapi": "api-reference/2e2cadee552bdb226a9bcd5b4aa8ad13960e2462b606334d83e3158c3fbb5f96.json POST /v1/initiate/oauth",
+                        "method": "POST",
+                        "icon": "lucide:key"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  },
+                  {
+                    "group": "Whatsapp",
+                    "pages": [
+                      {
+                        "title": "WhatsApp OAuth",
+                        "path": "api-reference/endpoint/sign-in/whatsapp/whatsapp-oauth",
+                        "openapi": "api-reference/eef1ea2f4ac61a13dad4933856801cbf13f35b3c56094a42b9916e3f939c7af7.json POST /auth/v1/initiate/oauth",
+                        "method": "POST",
+                        "icon": "lucide:key"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "Messaging",
+                "pages": [
+                  {
+                    "group": "Whatsapp",
+                    "pages": [
+                      {
+                        "title": "Send Message",
+                        "path": "api-reference/endpoint/messaging/whatsapp/send",
+                        "openapi": "api-reference/e25d567ef0f7630c5c3554de130b93be5e6b22686e53031abb881de30c2fb552.json POST /v1/api/send",
+                        "method": "POST",
+                        "icon": "lucide:message-circle"
+                      }
+                    ],
+                    "icon": "lucide:folder"
+                  }
+                ],
+                "icon": "lucide:folder"
+              },
+              {
+                "group": "Session management",
+                "pages": [
+                  {
+                    "title": "Get New Session Token",
+                    "path": "api-reference/endpoint/session-management/get-new-session-token",
+                    "openapi": "api-reference/c4d6d4b2f5643f973adbaf107fb9310969df2ad855bde8fe78096b8d70a22e4c.json POST /v1/sessions/get-new-session-token",
+                    "method": "POST",
+                    "icon": "lucide:key"
+                  },
+                  {
+                    "title": "Get Session Details",
+                    "path": "api-reference/endpoint/session-management/get-session-details",
+                    "openapi": "api-reference/f734823f66e40d753a467e6c1365e1d14f7885ec16d139497162ee835d2869af.json POST /v1/sessions/get-session-details",
+                    "method": "POST",
+                    "icon": "lucide:file-text"
+                  },
+                  {
+                    "title": "Revoke User Session",
+                    "path": "api-reference/endpoint/session-management/revoke-session",
+                    "openapi": "api-reference/4ab9e546c907a5a5e7df71b548fc149752c0a30fb438e43c69a1f45286a85e06.json POST /v1/sessions/revoke-session",
+                    "method": "POST",
+                    "icon": "lucide:users"
+                  },
+                  {
+                    "title": "Validate User Session",
+                    "path": "api-reference/endpoint/session-management/validate-session",
+                    "openapi": "api-reference/c6e601d5d395b2a532259225cf7930a4d2eded69620961bbef49174653f716fe.json POST /v1/sessions/validate-session",
+                    "method": "POST",
+                    "icon": "lucide:users"
+                  }
+                ],
+                "icon": "lucide:folder"
+              }
+            ],
+            "icon": "lucide:code"
+          }
+        ],
+        "icon": "lucide:code"
+      },
+      {
+        "tab": "Server-Initiated Auth",
         "groups": [
           {
-            "group": "Overview",
-            "icon": "file-text",
+            "group": "SDK based Integration",
             "pages": [
               {
-                "title": "Authentication",
-                "path": "authentication",
-                "icon": "lock"
+                "icon": "book-open",
+                "title": "Overview",
+                "path": "server-initiated-auth/overview"
+              },
+              {
+                "icon": "fa-brands:android",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Android SDK",
+                "path": "server-initiated-auth/android-sdk"
+              },
+              {
+                "icon": "fa-brands:apple",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "iOS SDK",
+                "path": "server-initiated-auth/ios-sdk"
+              },
+              {
+                "icon": "fa-brands:react",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "React Native SDK",
+                "path": "server-initiated-auth/react-native-sdk"
+              },
+              {
+                "icon": "fa-brands:flutter",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Flutter SDK",
+                "path": "server-initiated-auth/flutter-sdk"
+              },
+              {
+                "icon": "globe",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Web SDK",
+                "path": "server-initiated-auth/web-sdk"
+              },
+              {
+                "icon": "mobile",
+                "title": "SDK Error Codes",
+                "path": "server-initiated-auth/sdk-error-codes"
+              },
+              {
+                "method": "POST",
+                "title": "Create API",
+                "path": "server-initiated-auth/create-api",
+                "openapi": "api-reference/05de40aa5d3abcd68ebedb51c8a6b0f7646798be256499fca18c5b6ed807df57.json POST /auth/v1/create"
+              },
+              {
+                "method": "GET",
+                "title": "Status Check API",
+                "path": "server-initiated-auth/status-check-api",
+                "openapi": "api-reference/05de40aa5d3abcd68ebedb51c8a6b0f7646798be256499fca18c5b6ed807df57.json GET /auth/v2/status"
+              },
+              {
+                "icon": "triangle-exclamation",
+                "title": "API Error Codes",
+                "path": "server-initiated-auth/api-error-codes"
+              },
+              {
+                "method": "POST",
+                "title": "Verify token",
+                "path": "server-initiated-auth/verify-token",
+                "openapi": "api-reference/f9be9825e1adab2accfa3b6442e073f79846716fb7b6920dee37d039d7b09d4f.json POST /auth/v1/validate/token"
+              },
+              {
+                "title": "Verify ID Token",
+                "path": "server-initiated-auth/verify-id-token"
               }
-            ]
-          },
-          {
-            "group": "Sample Endpoints",
-            "openapi": "openapi.yaml"
+            ],
+            "icon": "lucide:package"
           }
-        ]
+        ],
+        "icon": "lucide:server"
       },
       {
-        "tab": "Help Center",
-        "icon": "help-circle",
-        "pages": [
+        "tab": "Silent Network Auth",
+        "groups": [
           {
-            "title": "Help Center",
-            "path": "help-center",
-            "icon": "home"
-          },
-          {
-            "group": "FAQs",
-            "icon": "help-circle",
-            "expandable": false,
+            "group": "SNA-SDK based Integration",
             "pages": [
               {
-                "title": "Documentation Source",
-                "path": "help-center/faq/getting-started"
-              }
-            ]
-          },
-          {
-            "group": "Troubleshooting",
-            "icon": "alert-triangle",
-            "expandable": false,
-            "pages": [
+                "icon": "book-open",
+                "title": "Overview",
+                "path": "sna/overview"
+              },
               {
-                "title": "Page Missing in Sidebar",
-                "path": "help-center/troubleshooting/install-error"
-              }
-            ]
-          },
-          {
-            "group": "Guides",
-            "icon": "book-open",
-            "expandable": false,
-            "pages": [
+                "icon": "fa-brands:android",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Android SDK",
+                "path": "sna/android-sdk"
+              },
               {
-                "title": "Create Your First Page",
-                "path": "help-center/guides/setup-project"
+                "icon": "fa-brands:apple",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "iOS SDK",
+                "path": "sna/ios-sdk"
+              },
+              {
+                "icon": "fa-brands:react",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "React Native SDK",
+                "path": "sna/react-native-sdk"
+              },
+              {
+                "icon": "fa-brands:flutter",
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Flutter SDK",
+                "path": "sna/flutter-sdk"
+              },
+              {
+                "icon": "mobile",
+                "title": "SDK Error Codes",
+                "path": "sna/sdk-error-codes"
+              },
+              {
+                "method": "POST",
+                "title": "Create API",
+                "path": "sna/create-api",
+                "openapi": "api-reference/75972598ef988b83991e7fae5931bb1a806a559d2f9ffb282de17d6578e00450.json POST /auth/v1/create"
+              },
+              {
+                "method": "GET",
+                "title": "Status Check API",
+                "path": "sna/status-check-api",
+                "openapi": "api-reference/75972598ef988b83991e7fae5931bb1a806a559d2f9ffb282de17d6578e00450.json GET /auth/v2/status"
+              },
+              {
+                "icon": "triangle-exclamation",
+                "title": "API Error Codes",
+                "path": "sna/api-error-codes"
               }
-            ]
+            ],
+            "icon": "lucide:package"
           }
-        ]
+        ],
+        "icon": "lucide:key"
       },
       {
-        "tab": "Changelog",
-        "icon": "clock",
+        "tab": "Device Fingerprint",
+        "groups": [
+          {
+            "group": "Device Fingerprint",
+            "pages": [
+              {
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Overview",
+                "path": "device-fingerprint/overview",
+                "icon": "lucide:info"
+              }
+            ],
+            "icon": "lucide:folder"
+          },
+          {
+            "group": "SDK",
+            "pages": [
+              {
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "Android",
+                "path": "device-fingerprint/sdk/android",
+                "icon": "lucide:smartphone"
+              },
+              {
+                "show-toc": false,
+                "content-width": "wide",
+                "title": "iOS",
+                "path": "device-fingerprint/sdk/ios",
+                "icon": "lucide:smartphone"
+              }
+            ],
+            "icon": "lucide:package"
+          },
+          {
+            "group": "Backend API",
+            "pages": [
+              {
+                "method": "POST",
+                "title": "Auth + Device Fingerprint",
+                "path": "device-fingerprint/validate-token",
+                "openapi": "api-reference/6eeea070ab08cf00ff9347e6d444010e6111ebd3b51b2ee10af63ed3988b2505.json POST /auth/v2/validate/token",
+                "icon": "lucide:key"
+              },
+              {
+                "method": "POST",
+                "title": "Device Fingerprint",
+                "path": "device-fingerprint/device-fingerprint",
+                "openapi": "api-reference/2151599c79461d9ab208d13fdd40ad0ca34ad83df887f1f7998309bc691785fa.json POST /client/v1/device-fingerprint",
+                "icon": "lucide:file-text"
+              }
+            ],
+            "icon": "lucide:code"
+          }
+        ],
+        "icon": "lucide:book"
+      },
+      {
+        "tab": "Knowledge base",
         "pages": [
           {
-            "title": "Changelog",
-            "path": "changelog",
-            "icon": "history"
+            "group": "Session management",
+            "pages": [
+              {
+                "title": "Session Management",
+                "path": "knowledge-base/session-management/session-management",
+                "icon": "lucide:file-text"
+              },
+              {
+                "title": "Session Management Examples",
+                "path": "knowledge-base/session-management/examples",
+                "icon": "lucide:code"
+              },
+              {
+                "title": "Integrating Session Management in your application",
+                "path": "knowledge-base/session-management/integrating-session-management",
+                "icon": "lucide:file-text"
+              },
+              {
+                "title": "Understanding Claims in Session JWT Token",
+                "path": "knowledge-base/session-management/jwt-claims",
+                "icon": "lucide:key"
+              },
+              {
+                "title": "Session tokens vs JWTs",
+                "path": "knowledge-base/session-management/jwt-vs-token",
+                "icon": "lucide:key"
+              },
+              {
+                "title": "How to use OTPless Session Management",
+                "path": "knowledge-base/session-management/using-sessions",
+                "icon": "lucide:file-text"
+              }
+            ],
+            "icon": "lucide:folder"
+          },
+          {
+            "group": "Connectors",
+            "pages": [
+              {
+                "title": "Hubspot",
+                "path": "knowledge-base/connectors/hubspot"
+              },
+              {
+                "title": "Sendgrid",
+                "path": "knowledge-base/connectors/sendgrid"
+              },
+              {
+                "title": "Zoho",
+                "path": "knowledge-base/connectors/zoho"
+              },
+              {
+                "title": "Sheets",
+                "path": "knowledge-base/connectors/sheets"
+              },
+              {
+                "title": "Webhook",
+                "path": "knowledge-base/connectors/webhook"
+              },
+              {
+                "title": "Google",
+                "path": "knowledge-base/connectors/google"
+              },
+              {
+                "title": "Firebase",
+                "path": "knowledge-base/connectors/firebase"
+              },
+              {
+                "title": "Zapier",
+                "path": "knowledge-base/connectors/zapier"
+              },
+              {
+                "title": "Whatsapp",
+                "path": "knowledge-base/connectors/whatsapp"
+              },
+              {
+                "title": "Send grid",
+                "path": "knowledge-base/connectors/send-grid"
+              }
+            ],
+            "icon": "lucide:folder"
+          },
+          {
+            "group": "Cost optimization",
+            "pages": [
+              {
+                "title": "Cost Optimization for Relogins",
+                "path": "knowledge-base/cost-optimization/relogin-cost-optimization"
+              }
+            ],
+            "icon": "lucide:folder"
+          },
+          {
+            "group": "Passkey",
+            "pages": [
+              {
+                "title": "Integration Overview",
+                "path": "knowledge-base/passkey/integration-overview",
+                "icon": "lucide:puzzle"
+              },
+              {
+                "title": "Understanding Passkeys and How They Work",
+                "path": "knowledge-base/passkey/passkey-101",
+                "icon": "lucide:file-text"
+              },
+              {
+                "title": "OTPless Passkey API Integration Guide",
+                "path": "knowledge-base/passkey/passkey-integration",
+                "icon": "lucide:code"
+              },
+              {
+                "title": "Allow Passkey Reuse Across Your Sites with Related Origin and Subdomain Requests",
+                "path": "knowledge-base/passkey/relateddomain",
+                "icon": "lucide:file-text"
+              }
+            ],
+            "icon": "lucide:folder"
+          },
+          {
+            "group": "Secure SDK",
+            "pages": [
+              {
+                "title": "Secure SDK",
+                "path": "knowledge-base/secure-sdk/otpless-secure",
+                "icon": "lucide:package"
+              },
+              {
+                "title": "Secure SDK Signals",
+                "path": "knowledge-base/secure-sdk/secure-sdk-signal",
+                "icon": "lucide:package"
+              }
+            ],
+            "icon": "lucide:package"
+          },
+          {
+            "group": "Sna",
+            "pages": [
+              {
+                "title": "Auth Terminated CallBack",
+                "path": "knowledge-base/sna/auth-terminated-callback",
+                "icon": "lucide:key"
+              },
+              {
+                "title": "Silent Network Authentication (SNA)",
+                "path": "knowledge-base/sna/sna-101",
+                "icon": "lucide:key"
+              }
+            ],
+            "icon": "lucide:folder"
+          },
+          {
+            "title": "What's Redirect URI?",
+            "path": "knowledge-base/redirect-uri",
+            "icon": "lucide:arrow-right-left"
+          },
+          {
+            "title": "Webhook Guide (Legacy)",
+            "path": "knowledge-base/webhook",
+            "icon": "lucide:webhook"
+          },
+          {
+            "title": "id_token (JWT)",
+            "path": "knowledge-base/id-token",
+            "icon": "lucide:key"
+          },
+          {
+            "title": "Signup and Signin configuration",
+            "path": "knowledge-base/signup-signin-configuration",
+            "icon": "lucide:log-in"
+          },
+          {
+            "title": "Biometric Authentication",
+            "path": "knowledge-base/biometric-auth",
+            "icon": "lucide:key"
+          },
+          {
+            "title": "Integrating Silent Network Authentication (SNA) in Web Applications",
+            "path": "knowledge-base/sna-web",
+            "icon": "lucide:key"
+          },
+          {
+            "title": "Smart Auth",
+            "path": "knowledge-base/smart-authentication",
+            "icon": "lucide:key"
+          },
+          {
+            "title": "Authentication via Whatsapp",
+            "path": "knowledge-base/whatsapp-authentication",
+            "icon": "lucide:key"
+          },
+          {
+            "title": "Auto Read OTP in OTPless Auth SDK",
+            "path": "knowledge-base/auto-read-otp",
+            "icon": "lucide:key"
+          },
+          {
+            "title": "Auto Read SDK",
+            "path": "knowledge-base/autoread-sdk",
+            "icon": "lucide:package"
+          },
+          {
+            "title": "Send Batch Notifications via SMS",
+            "path": "knowledge-base/bulk-sms",
+            "icon": "lucide:bell"
+          },
+          {
+            "title": "Knowledge Stack",
+            "path": "knowledge-base/knowledge-stack",
+            "icon": "lucide:file-text"
+          },
+          {
+            "title": "OTPless Integration in Android App with CCT Login – Developer Guide",
+            "path": "knowledge-base/otpless-cct-dev-guide",
+            "icon": "lucide:puzzle"
+          },
+          {
+            "title": "How to Activate Pro Plan",
+            "path": "knowledge-base/pro-plan-activation",
+            "icon": "lucide:credit-card"
+          },
+          {
+            "title": "SmartAuth: Revolutionizing Phone Number Verification",
+            "path": "knowledge-base/smart-auth",
+            "icon": "lucide:file-text"
+          },
+          {
+            "title": "Silent Network Authentication API",
+            "path": "knowledge-base/sna-api",
+            "icon": "lucide:key"
+          },
+          {
+            "title": "Webhook Guide",
+            "path": "knowledge-base/webhook-v2",
+            "icon": "lucide:webhook"
           }
-        ]
+        ],
+        "icon": "lucide:book"
       }
     ]
   }
