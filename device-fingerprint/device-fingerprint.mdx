@@ -1,0 +1,167 @@
+---
+title: Device Fingerprint
+description: Returns the device intelligence (risk signals, device details, network details) for a device fingerprint captured by the OTPless SDK. Requires `clientId` and `clientSecret`; call it from your backend only.
+metaTitle: Device Fingerprint - OTPLESS
+metaDescription: 'Returns the device intelligence (risk signals, device details, network details) for a device fingerprint captured by the OTPless SDK. Requires clientId and clientSecret; call it from your backend only. - Read the HTTP status first, then status. - "status": "SUCCESS" means fingerprint data is available. - "status": "FAILED" means the dfrId is valid but no device data is available for it.'
+openapi: api-reference/2151599c79461d9ab208d13fdd40ad0ca34ad83df887f1f7998309bc691785fa.json POST /client/v1/device-fingerprint
+---
+
+Returns the device intelligence (risk signals, device details, network details) for a device fingerprint captured by the OTPless SDK.
+
+<Callout kind="alert">
+  Call this API from your **backend only**. It needs your `clientSecret`, which must never be shipped inside an app or web page.
+</Callout>
+
+## How it fits together
+
+| Step | Actor | Action |
+| --- | --- | --- |
+| 1 | Client App | Runs the OTPless SDK. The SDK collects the device fingerprint and returns a `dfrId`. |
+| 2 | Client App | Sends the `dfrId` to the Client Backend. |
+| 3 | Client Backend | Calls `POST /client/v1/device-fingerprint` with the `dfrId` to get the result. |
+
+## Responses
+
+Every response body is JSON. Read the HTTP status first, then `status`:
+
+| HTTP | Body | Meaning |
+| --- | --- | --- |
+| 200 | `"status": "SUCCESS"` | Fingerprint data is available. |
+| 200 | `"status": "FAILED"` | The `dfrId` is valid, but no device data is available for it. |
+| 400 / 401 | `errorCode` | The request was rejected. See [Errors](#errors). |
+
+<Callout kind="info">
+  **Every field is optional.** Fields with no value are left out of the response rather than sent as `null`, and which fields appear depends on the device, the platform and the permissions the app has. `gpsLocation` is present only when the app had location permission, and Android-only flags are not reported for iOS devices. Check that a field exists before reading it, and do not treat a missing flag as `false`.
+</Callout>
+
+### Top-level fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `status` | string | `SUCCESS` |
+| `sessionId` | string | Session identifier |
+| `deviceId` | string | Stable identifier for the device |
+| `clientUserIds` | string | Primary user ID linked to this device |
+| `evaluationTimestamp` | number | When the device was evaluated (epoch milliseconds) |
+| `confidenceScore` | string | Confidence in the evaluation, e.g. `HIGH` |
+| `newDevice` | boolean | `true` if this device has not been seen before |
+| `package` | string | App package name |
+| `riskAssessment` | object | Risk levels, scores and flags |
+| `deviceContext` | object | Hardware, OS, storage, SIM and history |
+| `networkContext` | object | IP, ISP and IP-based location |
+| `gpsLocation` | object | Location from the device’s GPS |
+
+### riskAssessment
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `sessionRiskLevel` | string | Risk level for this session, e.g. `SAFE`, `MEDIUM`, `HIGH` |
+| `deviceRiskLevel` | string | Risk level for the device |
+| `sessionRiskScore` | number | Session risk score, 0–100 (higher is riskier) |
+| `deviceRiskScore` | number | Device risk score, 0–100 (higher is riskier) |
+| `ipFraudScore` | number | Fraud score of the IP address |
+| `flags` | object | Individual risk signals, all boolean (below) |
+
+### riskAssessment.flags
+
+| Flag | `true` means |
+| --- | --- |
+| `isVpn` | Device is on a VPN |
+| `isProxy` | Device is using a proxy |
+| `isTor` | Device is using Tor |
+| `isEmulator` | App is running on an emulator |
+| `isRooted` | Device is rooted (Android) |
+| `isJailBroken` | Device is jailbroken (iOS) |
+| `isCloned` | App or device is cloned |
+| `isAppTampered` | App binary has been modified |
+| `isGeoSpoofed` | GPS location is being faked |
+| `isMirroredScreen` | Screen is being mirrored |
+| `isHooking` | A runtime hooking framework is present |
+| `remoteAppProviders` | A remote-access app is installed |
+| `onCall` | Device was on a call during evaluation |
+| `isFactoryReset` | Device was recently factory reset |
+| `identifiersChanged` | Device identifiers have changed |
+| `adbEnabled` | ADB is enabled |
+| `debuggingEnabled` | Debugging is enabled |
+| `debuggerAttached` | A debugger is attached |
+| `usbDebuggingEnabled` | USB debugging is enabled |
+| `wirelessDebugging` | Wireless debugging is enabled |
+| `developerOptionsEnabled` / `developerOptions` | Developer options are on |
+| `usbConnected` | Device is connected over USB |
+| `accessibilityEnabled` | An accessibility service is active |
+| `isOEMUnlockAllowed` | OEM unlock is allowed |
+| `isIpProxy` | The IP address is a known proxy |
+| `isIpVpn` | The IP address is a known VPN exit |
+| `googlePlayStoreInstall` | App was installed from Google Play (`false` can mean sideloaded) |
+
+### deviceContext
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `brand`, `model`, `product` | string | Device brand, model and product name |
+| `os`, `osVersion` | string | Operating system (e.g. `ANDROID`) and version |
+| `cpuType` | string | Chipset |
+| `screenResolution` | string | `WIDTHxHEIGHT` |
+| `totalRamBytes` | number | Total RAM in bytes |
+| `storage.totalBytes` / `storage.availableBytes` | number | Total and free storage in bytes |
+| `lifecycle.firstSeenAt` | number | When the device was first seen (epoch ms) |
+| `lifecycle.firstSeenDays` | number | Days since the device was first seen |
+| `lifecycle.factoryResetTime` | number | Last factory reset (epoch ms) |
+| `clientUserIds` | string[] | All user IDs seen on this device |
+| `clientUserIdsCount` | number | Number of user IDs seen on this device |
+| `remoteAppProvidersCount` | number | Number of remote-access apps installed |
+| `simInfo.totalSimsUsed` | number | SIMs used in this device over time |
+| `simInfo.activeSims[]` | array | Active SIMs: `id`, `slotIndex`, `carrierName` |
+
+### networkContext
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `ipAddress` | string | Device IP address |
+| `ipType` | string | `v4` or `v6` |
+| `asn` | string | Autonomous system number |
+| `isp` | string | Internet service provider |
+| `location.city` / `region` / `country` | string | Location from the IP address |
+| `location.latitude` / `longitude` | number | Coordinates from the IP address |
+
+### gpsLocation
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `latitude`, `longitude`, `altitude` | number | GPS coordinates (altitude in metres) |
+| `countryName`, `countryCode` | string | Country and ISO country code |
+| `adminArea`, `subAdminArea` | string | State and district |
+| `locality`, `subLocality` | string | City and neighbourhood |
+| `postalCode` | string | Postal code |
+| `featureName` | string | Nearby place name |
+| `address` | string | Full formatted address |
+
+### No data available
+
+When `status` is `FAILED`, the `dfrId` is yours and valid, but there is no device data behind it — usually because the SDK could not finish collecting it on the device.
+
+`message` is either `Device intelligence data not available` or the error the SDK reported (for example `SDK failed to initialise`). Retrying the same `dfrId` will not change the result; continue your flow without device intelligence, or ask the SDK for a new `dfrId`.
+
+## Errors
+
+| HTTP | `errorCode` | `message` | Cause | What to do |
+| --- | --- | --- | --- | --- |
+| 401 | `70001` | Client credentials are required | `clientId` or `clientSecret` header missing | Send both headers |
+| 401 | `70002` | Invalid client credentials | `clientId` / `clientSecret` are wrong | Check your credentials |
+| 400 | `P7104` | DFR ID is required | `dfrId` missing or empty in the body | Send the `dfrId` from the SDK |
+| 400 | `P7105` | DFR ID not found | No record exists for this `dfrId` **under your app** | See below |
+| 400 | `P7201` | Device fingerprint credential not found | Device intelligence is not set up for your app on this platform (Android / iOS / Web) | Contact OTPless to enable it |
+
+### When you get P7105
+
+- The `dfrId` is mistyped, truncated, or not one the SDK returned.
+- The `dfrId` was created by a **different app** than the one your `clientId` / `clientSecret` belong to. A `dfrId` can only be read with the credentials of the app that created it; for any other app it is reported as not found.
+- The SDK was pointed at a different environment (pre-production vs production) than this API call.
+
+Retrying with the same values will return the same error.
+
+## Notes
+
+- **Latency.** Usually fast, because the data is fetched in the background as soon as the SDK submits it. If it is not ready yet, the API fetches it live from the device intelligence provider, which can take several seconds. Set your HTTP read timeout to at least 15 seconds.
+- **Repeat calls are fine.** The data is stored after the first successful call, so calling again with the same `dfrId` returns the same result.
+- **Forward compatibility.** New fields and flags may be added. Ignore fields you do not recognise rather than failing on them.

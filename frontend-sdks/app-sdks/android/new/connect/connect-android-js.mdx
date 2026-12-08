@@ -1,0 +1,90 @@
+---
+title: Introduction
+description: Welcome to the OTPLESS Connect SDK documentation. This sdk enables native and chrome custom tab connectivity for your application.
+metaTitle: Introduction - OTPLESS
+---
+
+### Requirements
+
+- The compileSdk version should be **35**.
+- The minimum SDK version supported by the SDK is **21**.
+- The kotlin version should be **1.9.0 and above**.
+- The gradle version should be **8.3.1 and above**.
+
+## Step 1: Add SDK Dependency
+
+Add the following dependency in your app’s `build.gradle`.
+
+```groovy
+  implementation ("io.github.otpless-tech:otpless-connect-android:latest_version")
+```
+
+<Callout kind="info">
+  Please check the latest version of the [otpless-connect-android](https://central.sonatype.com/artifact/io.github.otpless-tech/otpless-connect-android/versions).
+</Callout>
+
+## Step 2: Configure your SignIn/SignUp Activity
+
+Import the `ConnectController` class
+
+```kotlin Kotlin
+import com.otpless.connect.main.ConnectController
+```
+
+Declare a `connectController` member in your `SignIn/SignUpActivity`
+
+```kotlin Kotlin
+private lateinit var connectController: ConnectController
+```
+
+Assign the member in `onCreate` of your `SignIn/SignUpActivity` and initialize the connectController.
+On initialization is success callback is given in callback method.
+
+```kotlin Kotlin
+connectController = ConnectController.getInstance(this, BuildConfig.OTPLESS_APP_ID, BuildConfig.OTPLESS_SECRET)
+connectController.initializeOtpless {  }
+```
+
+To enable the logging in debug app, enable it from our Utility class
+
+```kotlin Kotlin
+import com.otpless.connect.util.Utility
+Utility.isLoggingEnabled = true
+```
+
+## Step 3: Starting otpless
+
+When calling the `startOtpless` method from `connectController`, extract the `data` object from its JSON response, convert its key-value pairs into query parameters, append them to your loading URL, and then open the Chrome Custom Tab with the updated URL.
+
+```kotlin Kotlin
+coroutineScope.launch(Dispatchers.Default) {
+  // use response json to pass query params to loading url
+    val response = connectController.startOtpless()
+    val url = makeLoadingUrl(response.optJSONObject("data")!!)
+    launch(Dispatchers.Main) {
+            connectController.openChromeTab(Uri.parse(url))
+            }
+}
+```
+
+Sample code to create a loading url
+
+```kotlin Kotlin
+private fun makeLoadingUrl(queryData: JSONObject): String {
+    val uri = Uri.parse(BASE_LOADING_URL).buildUpon()
+    for (key in queryData.keys()) {
+        val value = queryData.optString(key)
+        if (value.isEmpty()) continue
+        uri.appendQueryParameter(key, value)
+    }
+    return uri.build().toString()
+}
+```
+
+## Step 4: Closing otpless
+
+When your login page is closed or login is successful, close the `connectController`.
+
+```kotlin Kotlin
+connectController.closeOtpless()
+```

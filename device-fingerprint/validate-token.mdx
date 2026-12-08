@@ -1,0 +1,47 @@
+---
+title: Auth + Device Fingerprint
+description: Validates an OTPless auth token and returns the device fingerprint in one backend-to-backend call. Requires `clientId` and `clientSecret`.
+metaTitle: Auth + Device Fingerprint - OTPLESS
+metaDescription: Validates an OTPless auth token and returns the device fingerprint in one backend-to-backend call. Requires clientId and clientSecret. - Read deviceFingerprinting.status (SUCCESS, FAILED, PENDING, TIMEOUT) before using the data. - PENDING and TIMEOUT occur only in ASYNC mode. - A FAILED fingerprint does not mean auth failed; the top-level status is still SUCCESS.
+openapi: api-reference/6eeea070ab08cf00ff9347e6d444010e6111ebd3b51b2ee10af63ed3988b2505.json POST /auth/v2/validate/token
+---
+
+Validate an OTPless auth token and retrieve device fingerprint data in a single backend call. Call this after the OTPless SDK returns an auth token; the response includes both authentication details and device fingerprint data.
+
+<Callout kind="info">
+  **Device fingerprinting mode.** The OTPless SDK supports two modes, ASYNC and SYNC, configured by your native developer at the SDK level. Both modes use this same endpoint; only the timing of when the token is available to your app differs.
+</Callout>
+
+## Integration flows
+
+Both modes call this same endpoint. The difference is only in when the SDK returns the auth token to your app.
+
+### ASYNC mode
+
+Authentication and device fingerprinting run concurrently. The SDK returns the auth token as soon as authentication completes, without waiting for fingerprinting to finish. The fingerprint result is attached by the OTPless backend when your backend calls validate token.
+
+| Step | Actor | Action |
+| --- | --- | --- |
+| 1 | Client App | OTPless SDK initiates authentication. Device fingerprinting runs in the background concurrently. |
+| 2 | OTPless SDK | Authentication completes and returns the auth token to the Client App. Fingerprinting continues in the background. |
+| 3 | Client App | Receives the auth token and sends it to the Client Backend. |
+| 4 | Client Backend | Calls `POST /auth/v2/validate/token` with the token to validate authentication and retrieve device fingerprint data. |
+| 5 | OTPless Backend | Validates the token, attaches the fingerprint result (if available), and returns the full response. |
+| 6 | Client Backend | Reads `deviceFingerprinting.status`: SUCCESS includes full data, FAILED means fingerprinting errored, PENDING means fingerprinting not yet complete, TIMEOUT means the threshold time was exceeded. |
+
+### SYNC mode
+
+The SDK returns the auth token only after both authentication and device fingerprinting have completed. This guarantees fingerprint data is always available when your backend calls validate token.
+
+| Step | Actor | Action |
+| --- | --- | --- |
+| 1 | Client App | OTPless SDK initiates authentication and device fingerprinting together. |
+| 2 | OTPless SDK | Waits for both authentication and device fingerprinting to complete before returning. |
+| 3 | Client App | Receives the auth token only after fingerprinting is complete. Sends the token to the Client Backend. |
+| 4 | Client Backend | Calls `POST /auth/v2/validate/token` with the token. |
+| 5 | OTPless Backend | Validates the token and returns the full response with device fingerprint data. |
+| 6 | Client Backend | Reads `deviceFingerprinting.status`: SUCCESS includes full fingerprint data, FAILED includes message only. |
+
+<Callout kind="info">
+  `PENDING` and `TIMEOUT` can only occur in ASYNC mode, where the SDK returns the auth token before fingerprinting completes. In SYNC mode, the SDK waits for fingerprinting to finish, so the status is always `SUCCESS` or `FAILED`.
+</Callout>

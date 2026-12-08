@@ -1,0 +1,126 @@
+---
+title: Pre-Built UI
+description: Leverage our Pre-Built UI for rapid integration and customization of authentication flows in your application. This setup allows you to adjust appearance and functionality through the OTPLESS dashboard with minimal coding.
+metaTitle: Pre-Built UI - OTPLESS
+---
+
+### Step 1: Load the OTPLESS JS
+
+To integrate the OTPLESS Sign-in into your website, insert the following script into the `head` section of your HTML code:
+
+```javascript index.html
+<-- OTPLESS SDK -->
+<script
+  id="otpless-sdk"
+  type="text/javascript"
+  src="https://otpless.com/v4/auth.js"
+  data-appid="YOUR_APP_ID"
+></script>
+```
+
+<Callout kind="tip">
+  Replace `YOUR_APP_ID` with [your actual App
+  ID](https://otpless.com/dashboard/customer/dev-settings/apiKeys) provided in
+  your OTPLESS dashboard.
+</Callout>
+
+### Step 2: Create the OTPLESS Login UI
+
+Insert the following `div` in your login or sign-up page where you want the OTPLESS login UI to appear:
+
+```html login.html
+<-- OTPLESS Login UI -->
+<div id="otpless-login-page"></div>
+```
+
+<Callout kind="alert">
+  Ensure your site is served over HTTPS to enable the sign-in widget to load
+  properly. For local development, consider using tools like
+  [ngrok](https://ngrok.com/download) to create a secure tunnel.
+</Callout>
+
+### Step 3: Configure Authentication and UI
+
+<Columns cols={2}>
+  <Card title="Configure Auth Method" href="https://otpless.com/dashboard/customer/channels" icon="key">
+    Choose from various authentication methods such as SMS, WhatsApp, Email, and
+    Google to optimize user access.
+  </Card>
+
+  <Card title="Configure UI" href="https://otpless.com/dashboard/customer/customization" icon="palette">
+    Customize your authentication interface to align with your brand’s identity
+    and enhance user experience.
+  </Card>
+</Columns>
+
+### Step 4: Handle Authentication Callback
+
+Implement a callback function to process authentication responses. Add this script to your page:
+
+```javascript index.html
+mounted() {
+ window.otpless = (otplessUser) => {
+  alert(JSON.stringify(otplessUser));
+ };
+}
+```
+
+## **🏁 Checkpoint**
+
+To ensure a smooth integration process:
+
+1. Deploy your app/website with the included OTPLESS SDK.
+2. Conduct tests to verify the sign-in flow functions correctly.
+3. Ensure that after a successful sign-in, the user is redirected back to your app/website and their information is correctly logged in the console.
+
+### User Information Response Structure
+
+The structure of the user information returned upon successful sign-in is as follows:
+
+```json
+{
+  "status": "SUCCESS",
+  "token": "unique_token_here",
+  "userId": "unique_user_id_here",
+  "timestamp": "ISO_timestamp_here",
+  "identities": [
+    {
+       "identityType": "EMAIL",
+      "identityValue": "user@example.com",
+      "channel": "OAUTH",
+      "methods": [
+        "GOOGLE"
+      ],
+      "name": "User Name",
+      "verified": true,
+      "verifiedAt": "ISO_timestamp_here",
+      "isCompanyEmail": "true"
+    }
+  ],
+  "idToken": "jwt_token",
+  "network": {
+    "ip": "127.0.0.1",
+    "timezone": "Asia/Kolkata",
+    "ipLocation": {}
+  },
+  "deviceInfo": {},
+  "sessionInfo": {},
+  "firebaseInfo": {},
+}
+```
+
+<Callout kind="tip">
+  You can check out a complete sample response [`here.`](/frontend-sdks/references/sample-response)
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Validate ID Token" href="/api-reference/endpoint/verifytoken/id-token-validate" icon="lucide:shield-check">
+    Learn how to securely \`validate ID token\` returned by OTPLESS vue SDK to ensure the authenticity of sign-in events from your backend server.
+  </Card>
+
+  <Card title="Validate Token (Opaque)" href="/api-reference/endpoint/verifytoken/verify-token-with-secure-data" icon="lucide:shield-check">
+    Learn how to securely \`validate token\` returned by OTPLESS vue SDK to ensure the authenticity of sign-in events from your backend server.
+  </Card>
+</Columns>

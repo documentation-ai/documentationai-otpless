@@ -1,0 +1,22 @@
+---
+title: WhatsApp OAuth
+description: This endpoint initiates an WhatsApp OAuth authentication flow using the specified channel.
+metaTitle: WhatsApp OAuth - OTPLESS
+openapi: api-reference/eef1ea2f4ac61a13dad4933856801cbf13f35b3c56094a42b9916e3f939c7af7.json POST /auth/v1/initiate/oauth
+---
+
+<Expandable title="💡 What is WhatsApp OAuth?">
+  WhatsApp OAuth is part of the user-initiated WhatsApp authentication flow. For more details, please visit [here](/knowledge-base/whatsapp-authentication).
+</Expandable>
+
+<Expandable title="💡 How to verify a WhatsApp OAuth Request?">
+  After opening the link received in the WhatsApp OAuth request, the user enters a chat on WhatsApp with a verified business number, where they send a pre-filled sign-in request message.
+  Upon sending, users swiftly receive an approval button. Clicking this button redirects users back to the `redirectURI` provided in the WhatsApp OAuth request.
+  From the redirect URI, extract the `code` parameter and use the Verify Code API to authenticate the user.
+</Expandable>
+
+<Expandable title="💡 What's Redirect URI?">
+  It is the URL where the user will be redirected after clicking the link received on WhatsApp.
+  The Redirect URI serves as the endpoint for receiving the authentication code
+  upon successful authentication. [Know more](/knowledge-base/redirect-uri)
+</Expandable>
