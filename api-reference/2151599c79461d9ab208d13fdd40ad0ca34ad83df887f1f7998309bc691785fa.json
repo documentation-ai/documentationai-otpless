@@ -1,0 +1,573 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Device Fingerprint",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://platform.otpless.app",
+      "description": "OTPless platform service"
+    }
+  ],
+  "paths": {
+    "/client/v1/device-fingerprint": {
+      "post": {
+        "summary": "Get device fingerprint",
+        "operationId": "getDeviceFingerprint",
+        "description": "Returns the device intelligence (risk signals, device details, network details) for a device fingerprint captured by the OTPless SDK. Requires `clientId` and `clientSecret`; call it from your backend only.\n\n- Read the HTTP status first, then `status`.\n- `\"status\": \"SUCCESS\"` means fingerprint data is available.\n- `\"status\": \"FAILED\"` means the `dfrId` is valid but no device data is available for it.\n",
+        "x-codeSamples": [
+          {
+            "lang": "shell",
+            "label": "cURL",
+            "source": "curl --location 'https://platform.otpless.app/client/v1/device-fingerprint' \\\n  --header 'Content-Type: application/json' \\\n  --header 'clientId: YOUR_CLIENT_ID' \\\n  --header 'clientSecret: YOUR_CLIENT_SECRET' \\\n  --data '{\n      \"dfrId\": \"DFR_ID_FROM_SDK\"\n  }'\n"
+          }
+        ],
+        "requestBody": {
+          "description": "Payload containing the dfrId returned by the OTPless SDK.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dfrId": {
+                    "type": "string",
+                    "description": "Device fingerprint record ID returned by the SDK."
+                  },
+                  "intelligenceClientId": {
+                    "type": "string",
+                    "description": "Selects a specific device intelligence credential. Leave it out unless OTPless asks you to send it; the right credential is picked from your app and the device's platform."
+                  }
+                },
+                "required": [
+                  "dfrId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Request accepted. `status` is SUCCESS when fingerprint data is available, or FAILED when the dfrId is valid but no device data is available for it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceFingerprintResponse"
+                },
+                "examples": {
+                  "success": {
+                    "summary": "Success (fingerprint available)",
+                    "value": {
+                      "status": "SUCCESS",
+                      "sessionId": "2f6c1d3a-8b4e-4c7a-9e21-5a0d7b3c9f10",
+                      "deviceId": "7d9e2b14-3c5a-4f8e-b6d2-1e0a9c4b7f33",
+                      "newDevice": false,
+                      "riskAssessment": {
+                        "sessionRiskLevel": "SAFE",
+                        "deviceRiskLevel": "SAFE",
+                        "sessionRiskScore": 0,
+                        "deviceRiskScore": 0,
+                        "ipFraudScore": 0,
+                        "flags": {
+                          "isVpn": false,
+                          "isProxy": false,
+                          "isTor": false,
+                          "isEmulator": false,
+                          "isRooted": false,
+                          "isCloned": false,
+                          "isAppTampered": false,
+                          "isGeoSpoofed": false,
+                          "isMirroredScreen": false,
+                          "isHooking": false,
+                          "adbEnabled": false,
+                          "debuggingEnabled": false,
+                          "developerOptionsEnabled": false,
+                          "usbDebuggingEnabled": false,
+                          "accessibilityEnabled": false,
+                          "identifiersChanged": false,
+                          "onCall": false,
+                          "isOEMUnlockAllowed": false,
+                          "googlePlayStoreInstall": true,
+                          "debuggerAttached": false,
+                          "wirelessDebugging": false,
+                          "usbConnected": false,
+                          "isFactoryReset": false,
+                          "isIpProxy": false,
+                          "isIpVpn": false
+                        }
+                      },
+                      "deviceContext": {
+                        "brand": "AIPLUS",
+                        "model": "AI+ Nova 2 Ultra",
+                        "product": "Nova_2_Ultra",
+                        "os": "ANDROID",
+                        "osVersion": "16",
+                        "cpuType": "mt6878",
+                        "screenResolution": "1272x2517",
+                        "totalRamBytes": 5729918976,
+                        "storage": {
+                          "totalBytes": 116180090880,
+                          "availableBytes": 78774968320
+                        },
+                        "lifecycle": {
+                          "firstSeenAt": 1794481282000,
+                          "firstSeenDays": 0,
+                          "factoryResetTime": 1777154714508
+                        },
+                        "clientUserIds": [
+                          "user_12345"
+                        ],
+                        "simInfo": {
+                          "totalSimsUsed": 3,
+                          "activeSims": [
+                            {
+                              "id": 2,
+                              "slotIndex": 0,
+                              "carrierName": "airtel"
+                            },
+                            {
+                              "id": 1,
+                              "slotIndex": 1,
+                              "carrierName": "Vi India"
+                            }
+                          ]
+                        }
+                      },
+                      "networkContext": {
+                        "ipAddress": "203.0.113.25",
+                        "ipType": "v4",
+                        "asn": "38266",
+                        "isp": "Vodafone Idea Ltd. (VIL)",
+                        "location": {
+                          "city": "Siliguri",
+                          "region": "West Bengal",
+                          "country": "India",
+                          "latitude": 26.71,
+                          "longitude": 88.4285
+                        }
+                      },
+                      "gpsLocation": {
+                        "latitude": 26.72,
+                        "longitude": 88.43,
+                        "countryName": "India",
+                        "countryCode": "IN",
+                        "adminArea": "West Bengal",
+                        "subAdminArea": "Jalpaiguri Division",
+                        "featureName": "45",
+                        "postalCode": "734001",
+                        "locality": "Siliguri",
+                        "subLocality": "Hakimpara",
+                        "address": "45, Hakimpara, Siliguri, West Bengal 734001, India"
+                      }
+                    }
+                  },
+                  "noData": {
+                    "summary": "No data available",
+                    "value": {
+                      "status": "FAILED",
+                      "message": "Device intelligence data not available"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - the dfrId is missing or not found, or device intelligence is not set up for your app.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "dfrIdRequired": {
+                    "summary": "DFR ID is required",
+                    "value": {
+                      "message": "DFR ID is required",
+                      "errorCode": "P7104",
+                      "description": "dfrId missing or empty in the request body"
+                    }
+                  },
+                  "dfrIdNotFound": {
+                    "summary": "DFR ID not found",
+                    "value": {
+                      "message": "DFR ID not found",
+                      "errorCode": "P7105",
+                      "description": "No device fingerprint record found for the provided dfrId"
+                    }
+                  },
+                  "credentialNotFound": {
+                    "summary": "Device fingerprint credential not found",
+                    "value": {
+                      "message": "Device fingerprint credential not found",
+                      "errorCode": "P7201",
+                      "description": "Device intelligence is not set up for your app on this platform"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - clientId / clientSecret is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "credentialsRequired": {
+                    "summary": "Client credentials are required",
+                    "value": {
+                      "message": "Client credentials are required",
+                      "errorCode": "70001"
+                    }
+                  },
+                  "invalidCredentials": {
+                    "summary": "Invalid client credentials",
+                    "value": {
+                      "message": "Invalid client credentials",
+                      "errorCode": "70002"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "clientIdHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "clientId",
+        "description": "Your OTPless client ID."
+      },
+      "clientSecretHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "clientSecret",
+        "description": "Your OTPless client secret."
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Short error message."
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "OTPless error code."
+          },
+          "description": {
+            "type": "string",
+            "description": "Longer error description."
+          }
+        }
+      },
+      "DeviceFingerprintResponse": {
+        "type": "object",
+        "description": "Every field is optional. Fields with no value are left out rather than sent as null. Check that a field exists before reading it.",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "FAILED"
+            ],
+            "description": "SUCCESS when fingerprint data is available; FAILED when no device data is available for the dfrId."
+          },
+          "message": {
+            "type": "string",
+            "description": "Present when status is FAILED. Either \"Device intelligence data not available\" or the error the SDK reported."
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Session identifier."
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "Stable identifier for the device."
+          },
+          "clientUserIds": {
+            "type": "string",
+            "description": "Primary user ID linked to this device."
+          },
+          "evaluationTimestamp": {
+            "type": "integer",
+            "format": "int64",
+            "description": "When the device was evaluated (epoch milliseconds)."
+          },
+          "confidenceScore": {
+            "type": "string",
+            "description": "Confidence in the evaluation, e.g. HIGH."
+          },
+          "newDevice": {
+            "type": "boolean",
+            "description": "true if this device has not been seen before."
+          },
+          "package": {
+            "type": "string",
+            "description": "App package name."
+          },
+          "riskAssessment": {
+            "$ref": "#/components/schemas/RiskAssessment"
+          },
+          "deviceContext": {
+            "$ref": "#/components/schemas/DeviceContext"
+          },
+          "networkContext": {
+            "$ref": "#/components/schemas/NetworkContext"
+          },
+          "gpsLocation": {
+            "$ref": "#/components/schemas/GpsLocation"
+          }
+        }
+      },
+      "RiskAssessment": {
+        "type": "object",
+        "description": "Risk levels, scores and flags.",
+        "properties": {
+          "sessionRiskLevel": {
+            "type": "string",
+            "description": "Risk level for this session, e.g. SAFE, MEDIUM, HIGH."
+          },
+          "deviceRiskLevel": {
+            "type": "string",
+            "description": "Risk level for the device."
+          },
+          "sessionRiskScore": {
+            "type": "integer",
+            "description": "Session risk score, 0–100 (higher is riskier)."
+          },
+          "deviceRiskScore": {
+            "type": "integer",
+            "description": "Device risk score, 0–100 (higher is riskier)."
+          },
+          "ipFraudScore": {
+            "type": "integer",
+            "description": "Fraud score of the IP address."
+          },
+          "flags": {
+            "type": "object",
+            "description": "Individual risk signals, all boolean. A missing flag does not mean false.",
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "DeviceContext": {
+        "type": "object",
+        "description": "Hardware, OS, storage, SIM and history.",
+        "properties": {
+          "brand": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "os": {
+            "type": "string",
+            "description": "Operating system, e.g. ANDROID."
+          },
+          "osVersion": {
+            "type": "string"
+          },
+          "cpuType": {
+            "type": "string",
+            "description": "Chipset."
+          },
+          "screenResolution": {
+            "type": "string",
+            "description": "WIDTHxHEIGHT."
+          },
+          "totalRamBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "storage": {
+            "type": "object",
+            "properties": {
+              "totalBytes": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "availableBytes": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          },
+          "lifecycle": {
+            "type": "object",
+            "properties": {
+              "firstSeenAt": {
+                "type": "integer",
+                "format": "int64",
+                "description": "When the device was first seen (epoch ms)."
+              },
+              "firstSeenDays": {
+                "type": "integer",
+                "description": "Days since the device was first seen."
+              },
+              "factoryResetTime": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Last factory reset (epoch ms)."
+              }
+            }
+          },
+          "clientUserIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "All user IDs seen on this device."
+          },
+          "clientUserIdsCount": {
+            "type": "integer",
+            "description": "Number of user IDs seen on this device."
+          },
+          "remoteAppProvidersCount": {
+            "type": "integer",
+            "description": "Number of remote-access apps installed."
+          },
+          "simInfo": {
+            "type": "object",
+            "properties": {
+              "totalSimsUsed": {
+                "type": "integer",
+                "description": "SIMs used in this device over time."
+              },
+              "activeSims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "slotIndex": {
+                      "type": "integer"
+                    },
+                    "carrierName": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NetworkContext": {
+        "type": "object",
+        "description": "IP, ISP and IP-based location.",
+        "properties": {
+          "ipAddress": {
+            "type": "string"
+          },
+          "ipType": {
+            "type": "string",
+            "description": "v4 or v6."
+          },
+          "asn": {
+            "type": "string",
+            "description": "Autonomous system number."
+          },
+          "isp": {
+            "type": "string",
+            "description": "Internet service provider."
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "GpsLocation": {
+        "type": "object",
+        "description": "Location from the device's GPS. Present only when the app had location permission.",
+        "properties": {
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "altitude": {
+            "type": "number",
+            "description": "Altitude in metres."
+          },
+          "countryName": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "ISO country code."
+          },
+          "adminArea": {
+            "type": "string",
+            "description": "State."
+          },
+          "subAdminArea": {
+            "type": "string",
+            "description": "District."
+          },
+          "locality": {
+            "type": "string",
+            "description": "City."
+          },
+          "subLocality": {
+            "type": "string",
+            "description": "Neighbourhood."
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "featureName": {
+            "type": "string",
+            "description": "Nearby place name."
+          },
+          "address": {
+            "type": "string",
+            "description": "Full formatted address."
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "clientIdHeader": [],
+      "clientSecretHeader": []
+    }
+  ]
+}

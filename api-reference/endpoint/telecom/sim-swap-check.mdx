@@ -1,0 +1,42 @@
+---
+title: SIM Swap Check
+description: Check whether a phone number's SIM has been recently swapped. Use as a pre-authentication risk signal for fraud prevention.
+metaTitle: SIM Swap Check - OTPLESS
+openapi: api-reference/9f4ff880f7e6b1a8a50e8104155aed0e747e5517c5d65bb93a79014a19d83789.json POST /v1/telecom/sim-swap-check
+---
+
+<Expandable title="What is maxAge?">
+  `maxAge` is the lookback window in **hours**. The API checks whether the SIM was swapped within that window.
+
+  - `maxAge: 24` — was the SIM swapped in the last 24 hours?
+  - `maxAge: 72` — was the SIM swapped in the last 3 days?
+  - Omit `maxAge` to use the default lookback window.
+  - Maximum is `1440` (60 days). Larger values are treated as `1440`.
+
+  A smaller `maxAge` gives a tighter, more recent check. For high-risk flows (e.g. password reset, large transaction), a shorter window is more conservative.
+</Expandable>
+
+<Expandable title="How to interpret the response">
+  | Field | Value | Meaning |
+  | --- | --- | --- |
+  | `success` | `true` | Check completed. Use `swapped` for the result. |
+  | `success` | `false` | Check could not be completed (e.g. operator not supported). Inspect the `error` object. |
+  | `swapped` | `true` | A SIM swap was detected within the `maxAge` window. Treat this as a risk signal. |
+  | `swapped` | `false` | No SIM swap detected within the window. |
+
+  `swapped: false` does not mean the number has never been swapped — it means no swap was found within the requested window. When `success` is `false`, `swapped` is omitted.
+</Expandable>
+
+<Expandable title="What is phoneDetail?">
+  `phoneDetail` contains enriched metadata about the phone number returned alongside the swap result — including operator, country, line type, and time zones. All fields are omitted when not available for the given number or operator.
+
+  | Field | Type | Description |
+  | --- | --- | --- |
+  | `operator` | string | Current network operator (e.g. `JIO`, `AIRTEL`, `VI`) |
+  | `countryCode` | string | Numeric country code (e.g. `91`) |
+  | `country` | string | ISO 3166-1 alpha-2 country code (e.g. `IN`) |
+  | `type` | string | Phone line type (e.g. `MOBILE`) |
+  | `homeOperator` | string | Registered operator, which may differ from `operator` if the number is roaming or ported |
+  | `location` | string | Location string for the number’s registered area |
+  | `timeZones` | string[] | IANA time zones for the number’s registered location |
+</Expandable>

@@ -1,0 +1,227 @@
+---
+title: Pre-Built UI
+description: Leverage our Pre-Built UI for rapid integration and customization of authentication flows in your application. This setup allows you to adjust appearance and functionality through the OTPLESS dashboard with minimal coding.
+metaTitle: Pre-Built UI - OTPLESS
+---
+
+## Step 1: Install OTPLESS SDK Dependency
+
+Install the OTPLESS SDK dependency by running the following command in your terminal at the root of your Ionic project:
+
+```bash
+npm install otpless-ionic
+```
+
+## Step 2: Platform-specific Integrations
+
+<Tabs>
+  <Tab title="Android">
+    1. Add intent filter inside your `android/app/src/main/AndroidManifest.xml` file into your Main activity code block:
+
+    ```xml
+    <intent-filter>
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.DEFAULT" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data
+          android:host="otpless"
+          android:scheme= "otpless.{{YOUR_APP_ID}}"/>
+    </intent-filter>
+    ```
+
+    <Callout kind="tip">
+      Replace `YOUR_APP_ID` with [your actual App
+      ID](https://otpless.com/dashboard/customer/dev-settings/apiKeys) provided in
+      your OTPLESS dashboard.
+    </Callout>
+
+    2. Change your activity launchMode to singleTop and exported true for your Main Activity:
+
+    ```xml
+    android:launchMode="singleTop"
+    android:exported="true"
+    ```
+
+    3. Add the following override method in `android/app/src/main/java/MainActivity.java` to handle callback:
+
+    - Import the following classes:
+
+    ```java
+    import com.otpless.ionic.OtplessPlugin;
+    import android.os.Bundle;
+
+    ```
+
+    - Add this code to your `onCreate()` method in your main activity:
+
+    ```java
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+    	registerPlugin(OtplessPlugin.class);
+    	super.onCreate(savedInstanceState);
+    }
+    ```
+
+    - Add this code to your `onBackPressed()` method in your main activity:
+
+    ```java
+    @Override
+    public void onBackPressed() {
+    	if (OtplessPlugin.onBackPressed(this)) return;
+    	super.onBackPressed();
+    }
+    ```
+  </Tab>
+
+  <Tab title="iOS">
+    1. Add the following block to your `ios/Runner/info.plist` file:
+
+    ```xml info.plist
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>otpless.{{YOUR_APP_ID}}</string>
+            </array>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLName</key>
+            <string>otpless</string>
+        </dict>
+    </array>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>whatsapp</string>
+        <string>otpless</string>
+        <string>gootpless</string>
+        <string>com.otpless.ios.app.otpless</string>
+        <string>googlegmail</string>
+    </array>
+
+    ```
+
+    <Callout kind="tip">
+      Replace `YOUR_APP_ID` with [your actual App
+      ID](https://otpless.com/dashboard/customer/dev-settings/apiKeys) provided in
+      your OTPLESS dashboard.
+    </Callout>
+
+    2. Import the OTPLESS SDK in your respective `AppDelegate.swift` file to handle redirection.
+
+    ```swift AppDelegate.swift
+    import OtplessSDK
+
+    override func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+    if Otpless.sharedInstance.isOtplessDeeplink(url: url){
+    Otpless.sharedInstance.processOtplessDeeplink(url: url)
+    	return true
+    }
+    	super.application(app, open: url, options: options)
+    	return true
+
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Step 3: Configure Sign up/Sign in
+
+1. Import the OTPLESS `package` on your login page.
+
+```javascript login_page.js
+import { OtplessManager } from "otpless-ionic";
+```
+
+2. Add OTPLESS instance and declare the variable with `YOUR_APP_ID`
+
+```javascript login_page.js
+let manager = new OtplessManager();
+let extras = {
+  method: "get",
+  params: {
+    appId: "{{YOUR_APP_ID}}",
+  },
+};
+```
+
+<Callout kind="tip">
+  Replace `YOUR_APP_ID` with [your actual App
+  ID](https://otpless.com/dashboard/customer/dev-settings/apiKeys) provided in
+  your OTPLESS dashboard.
+</Callout>
+
+3. Add the following code to Initiate OTPLESS Login Page
+
+```javascript login_page.js
+manager.showFabButton(false);
+const data = await manager.showOtplessLoginPage(extras);
+
+let message: string = "";
+if (data.data === null || data.data === undefined) {
+  message = data.errorMessage;
+} else {
+  message = "token: ${data.data.token}";
+  // todo here
+}
+```
+
+## **🏁 Checkpoint**
+
+To ensure a smooth integration process:
+
+1. Deploy your app/website with the included OTPLESS SDK.
+2. Conduct tests to verify the sign-in flow functions correctly.
+3. Ensure that after a successful sign-in, the user is redirected back to your app/website and their information is correctly logged in the console.
+
+### User Information Response Structure
+
+The structure of the user information returned upon successful sign-in is as follows:
+
+```json
+{
+  "status": "SUCCESS",
+  "token": "unique_token_here",
+  "userId": "unique_user_id_here",
+  "timestamp": "ISO_timestamp_here",
+  "identities": [
+    {
+       "identityType": "EMAIL",
+      "identityValue": "user@example.com",
+      "channel": "OAUTH",
+      "methods": [
+        "GOOGLE"
+      ],
+      "name": "User Name",
+      "verified": true,
+      "verifiedAt": "ISO_timestamp_here",
+      "isCompanyEmail": "true"
+    }
+  ],
+  "idToken": "jwt_token",
+  "network": {
+    "ip": "127.0.0.1",
+    "timezone": "Asia/Kolkata",
+    "ipLocation": {}
+  },
+  "deviceInfo": {},
+  "sessionInfo": {},
+  "firebaseInfo": {},
+}
+```
+
+<Callout kind="tip">
+  You can check out a complete sample response [`here.`](/frontend-sdks/references/sample-response)
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Validate ID Token" href="/api-reference/endpoint/verifytoken/id-token-validate" icon="lucide:shield-check">
+    Learn how to securely \`validate ID token\` returned by OTPLESS ionic SDK to ensure the authenticity of sign-in events from your backend server.
+  </Card>
+
+  <Card title="Validate Token (Opaque)" href="/api-reference/endpoint/verifytoken/verify-token-with-secure-data" icon="lucide:shield-check">
+    Learn how to securely \`validate token\` returned by OTPLESS ionic SDK to ensure the authenticity of sign-in events from your backend server.
+  </Card>
+</Columns>

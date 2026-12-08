@@ -1,0 +1,38 @@
+---
+title: Number Portability Check
+description: Check whether a phone number has been ported (MNP). Use as a pre-authentication risk signal for fraud prevention.
+metaTitle: Number Portability Check - OTPLESS
+openapi: api-reference/9f4ff880f7e6b1a8a50e8104155aed0e747e5517c5d65bb93a79014a19d83789.json POST /v1/telecom/portability
+---
+
+<Expandable title="Why check number portability?">
+  Mobile Number Portability (MNP) lets a subscriber keep their number while switching network operators. A number whose current `operator` differs from its `homeOperator` has been ported.
+
+  A recent or unexpected port can be a fraud signal — porting is a known vector for account takeover (an attacker ports a victim’s number to a SIM they control). Use this check as a pre-authentication risk layer for sensitive flows.
+</Expandable>
+
+<Expandable title="How to interpret the response">
+  | Field | Value | Meaning |
+  | --- | --- | --- |
+  | `success` | `true` | Check completed. Use `phoneDetail.isPorted` for the result. |
+  | `success` | `false` | Check could not be completed (e.g. telecom lookup failed). Inspect the `error` object. |
+  | `phoneDetail.isPorted` | `true` | The number has been ported — `operator` differs from `homeOperator`. Treat as a risk signal. |
+  | `phoneDetail.isPorted` | `false` | The number is on its original operator (not ported). |
+
+  The portability result is carried by `phoneDetail.isPorted`; there is no separate top-level result field. When `success` is `false`, `phoneDetail` may be omitted.
+</Expandable>
+
+<Expandable title="What is phoneDetail?">
+  `phoneDetail` contains enriched metadata about the phone number — including operator, country, line type, and time zones. All fields are omitted when not available for the given number or operator.
+
+  | Field | Type | Description |
+  | --- | --- | --- |
+  | `operator` | string | Current network operator (e.g. `JIO`, `AIRTEL`, `VI`) |
+  | `countryCode` | string | Numeric country code (e.g. `91`) |
+  | `country` | string | ISO 3166-1 alpha-2 country code (e.g. `IN`) |
+  | `type` | string | Phone line type (e.g. `MOBILE`) |
+  | `homeOperator` | string | Registered (original) operator — differs from `operator` when the number is ported |
+  | `isPorted` | boolean | `true` if the number has been ported away from its home operator |
+  | `location` | string | Location string for the number’s registered area |
+  | `timeZones` | string[] | IANA time zones for the number’s registered location |
+</Expandable>
