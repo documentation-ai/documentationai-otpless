@@ -1,0 +1,48 @@
+---
+title: Status Check API
+description: Poll the current auth status for a requestId. Returns the SNA auth factor plus phone, SIM, network, and device-fingerprinting detail when available.
+metaTitle: Status Check API - OTPLESS
+openapi: api-reference/75972598ef988b83991e7fae5931bb1a806a559d2f9ffb282de17d6578e00450.json GET /auth/v2/status
+---
+
+The Status Check API is the **authoritative source of truth** for the SNA-only flow. Your backend polls it with the `requestId` (ARID token) from the [Create API](/sna/create-api) to determine the final auth outcome. Poll until the `PRIMARY` factor reaches a terminal status (`SUCCESS` or `FAILED`).
+
+<Callout kind="alert">
+  This is a **server-to-server** call. It requires your `clientId` and `clientSecret` headers. Confirm a successful login based on this response — not on the SDK callback alone.
+</Callout>
+
+<Callout kind="info">
+  The `deviceFingerprinting` block is enriched **only if the OTPless Device Intelligence SDK is imported and initialized** in your client app. If it isn’t, the field is omitted from the response — the rest of the auth status is unaffected. The response examples are split accordingly: use the examples marked **with Device Intelligence** only if you have the Device Intelligence SDK.
+</Callout>
+
+<Expandable title="Interpreting the result">
+  For an SNA-only flow, read the `PRIMARY` factor’s `status` in `auths[]`:
+
+  | `auths[].status` | Meaning | Action |
+  | --- | --- | --- |
+  | `PENDING` | SNA is still in progress — the carrier verification callback has not yet been received. | Keep polling. |
+  | `SUCCESS` | Carrier verification completed and the SIM was verified. `verifiedTimestamp` is populated. | Log the user in and proceed with the journey. |
+  | `FAILED` | SNA could not be completed. An `error` object with `errorCode` and `message` is present. | Trigger an OTP fallback / retry flow. |
+
+  Before auth is initialized you may receive an **HTTP 400** with `errorCode` `7170` (“Auth not started yet”). This is **not** terminal — if auth has been initiated, keep polling. A `7119` (“Invalid request Id”) means the `requestId` is malformed.
+
+  Poll until the `PRIMARY` factor reaches a terminal status (`SUCCESS` or `FAILED`), or until the request expires — the `expiry` you set in the [Create API](/sna/create-api) bounds the request’s validity.
+</Expandable>
+
+## SNA verification error codes
+
+When `auths[].status` is `FAILED`, inspect `auths[].error.errorCode` to determine the failure and your fallback. See the full [API Error Codes](/sna/api-error-codes) reference for the complete list of `SP*` codes and their messages.
+
+## Polling guidance
+
+Begin polling after initiating SNA on the client. Recommended strategy:
+
+| Parameter | Recommended value |
+| --- | --- |
+| Interval | 1 – 2 seconds |
+| Terminal states | `SUCCESS` or `FAILED` — stop polling immediately. |
+| Timeout fallback | If still `PENDING` after your max attempts (bounded by `expiry`), treat as timeout and fall back to OTP. |
+
+<Callout kind="info">
+  An HTTP 400 with `errorCode` `7170` is transient — it can appear briefly before auth initializes. Keep polling if auth was initiated; only `7119` indicates a malformed `requestId`.
+</Callout>

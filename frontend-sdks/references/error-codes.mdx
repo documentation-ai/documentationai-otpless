@@ -1,0 +1,119 @@
+---
+title: Error Codes
+description: Complete reference for all error codes returned by OTPless Web and Native/Mobile SDKs.
+metaTitle: Error Codes - OTPLESS
+---
+
+## Error response format
+
+Every error from the SDK follows this structure:
+
+```json
+{
+  "responseType": "INITIATE | VERIFY | FAILED",
+  "statusCode": 400,
+  "response": {
+    "errorCode": "7101",
+    "errorMessage": "Request error: Invalid parameters values or Required parameters are missing."
+  }
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `responseType` | Phase where the error occurred: `INITIATE`, `VERIFY`, or `FAILED`. |
+| `statusCode` | Numeric status code identifying the error category. |
+| `response.errorCode` | Machine-readable error code. Use this to handle errors programmatically. |
+| `response.errorMessage` | Human-readable description of the error. |
+
+---
+
+## Error Codes
+
+<Tabs>
+  <Tab title="Authorization">
+    | errorCode | statusCode | responseType | Message | Description |
+    | --- | --- | --- | --- | --- |
+    | `401` | <span className="dai-mig-badge">401</span> | `INITIATE` | UnAuthorized request! Please check your appId. | App ID is invalid or unauthorized. Verify your credentials. |
+    | `7025` | <span className="dai-mig-badge">401</span> | `INITIATE` | SMS delivery to this country is not enabled. Contact OTPLESS team to activate. | SMS is not enabled for this country. Contact the OTPless team to activate. |
+    | `7035` | <span className="dai-mig-badge">401</span> | `INITIATE` | Access blocked. | The mobile number belongs to a country that is currently not supported. |
+  </Tab>
+
+  <Tab title="Rate Limiting">
+    | errorCode | statusCode | responseType | Message | Description |
+    | --- | --- | --- | --- | --- |
+    | `7020` | <span className="dai-mig-badge">429</span> | `INITIATE` | Authentication Rate Limited reached. Please try again after some time. | Too many authentication requests in a short period. Wait before retrying. |
+    | `7022` | <span className="dai-mig-badge">429</span> | `INITIATE` | The identity associated with this request has exceeded the allowed number of authentication requests. | This phone number or email has hit the per-identity rate limit. |
+    | `7023` | <span className="dai-mig-badge">429</span> | `INITIATE` | The IP associated with this request has exceeded the allowed number of authentication requests. | This IP address has exceeded the allowed request count. |
+    | `7024` | <span className="dai-mig-badge">429</span> | `INITIATE` | The application has exceeded the allowed number of authentication requests. | The entire application has hit its authentication request limit. |
+  </Tab>
+
+  <Tab title="Request Validation">
+    | errorCode | statusCode | responseType | Message | Description |
+    | --- | --- | --- | --- | --- |
+    | `4000` | <span className="dai-mig-badge">4000</span> | `INITIATE` | The request values are incorrect, see details. | Request values do not match the expected format. |
+    | `4002` | <span className="dai-mig-badge">4002</span> | `INITIATE` | The request parameters are incorrect, see details. | Request parameters are invalid. Review the API documentation. |
+    | `4003` | <span className="dai-mig-badge">4003</span> | `INITIATE` | The request channel is incorrect. | The specified channel is not supported or not enabled in the dashboard. |
+    | `7101` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid parameters values or Required parameters are missing. | Required fields are missing or have invalid values. Check all request fields. |
+    | `7102` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid phone number. | Phone number is incorrectly formatted. Include the country code. |
+    | `7103` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid phone number delivery channel. | The delivery channel (SMS, WhatsApp etc.) is not valid for this phone number. |
+    | `7104` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid email. | Email address is incorrectly formatted. |
+    | `7105` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid email channel. | The delivery channel for email is not supported. |
+    | `7106` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid phoneNumber or email. | Either the phone number or email provided is missing or invalid. |
+    | `7112` | <span className="dai-mig-badge">400</span> | `VERIFY` | Empty OTP. | OTP field is empty. Ensure the OTP is included in the verify request. |
+    | `7113` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid expiry. | Expiry value is invalid or out of allowed range. |
+    | `7114` | <span className="dai-mig-badge">400</span> | `VERIFY` | Invalid token. | The token provided is invalid or does not match any active session. |
+    | `7116` | <span className="dai-mig-badge">400</span> | `INITIATE` | OTP Length is invalid. 4 and 6 only allowed. | OTP length must be 4 or 6 digits. |
+    | `7121` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid app hash. | The app hash is invalid or incorrectly formatted. |
+    | `7136` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid requestId. | The requestId provided is invalid or malformed. |
+    | `7158` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid template id. | The template ID provided is invalid or not found. |
+    | `7168` | <span className="dai-mig-badge">404</span> | `INITIATE` | No data found for request id. | No data was found for the provided requestId. |
+    | `7172` | <span className="dai-mig-badge">400</span> | `INITIATE` | Request id is expired. | The requestId has expired. Initiate a new request. |
+    | `7176` | <span className="dai-mig-badge">400</span> | `INITIATE` | Invalid Request | requestId is required to start the authentication. |
+  </Tab>
+
+  <Tab title="Authentication">
+    | errorCode | statusCode | responseType | Message | Description |
+    | --- | --- | --- | --- | --- |
+    | `7038` | <span className="dai-mig-badge">401</span> | `VERIFY` | Access blocked. | Failed to authenticate. Please try again. |
+    | `7042` | <span className="dai-mig-badge">401</span> | `VERIFY` | Access blocked. | SSO authentication was rejected by the user. |
+    | `7115` | <span className="dai-mig-badge">400</span> | `VERIFY` | OTP is already verified. | This OTP has already been used. Request a new OTP. |
+    | `7118` | <span className="dai-mig-badge">400</span> | `VERIFY` | Incorrect OTP. | The OTP entered does not match. Check and retry. |
+    | `7160` | <span className="dai-mig-badge">400</span> | `INITIATE` | User Verification failed. | Silent authentication failed to initialize. |
+    | `7169` | <span className="dai-mig-badge">400</span> | `VERIFY` | SNA is already verified. | This Silent Network Authentication session has already been verified. |
+    | `7303` | <span className="dai-mig-badge">400</span> | `VERIFY` | OTP expired. | The OTP has expired. Request a new one and retry. |
+    | `7304` | <span className="dai-mig-badge">400</span> | `VERIFY` | Authentication expired. | The authentication session has expired. Initiate a new request. |
+    | `9002` | <span className="dai-mig-badge">9002</span> | `INITIATE` | TYPE\_INTERRUPTED | Passkey operation was interrupted before it could complete. |
+    | `9003` | <span className="dai-mig-badge">9003</span> | `INITIATE` | TYPE\_NO\_CREDENTIAL | No passkey credentials are available for the requested operation. |
+    | `9004` | <span className="dai-mig-badge">9004</span> | `INITIATE` | TYPE\_UNKNOWN | An unknown error occurred during the passkey operation. |
+    | `9005` | <span className="dai-mig-badge">9005</span> | `INITIATE` | TYPE\_USER\_CANCELED | User cancelled the passkey authentication process. |
+    | `9006` | <span className="dai-mig-badge">9006</span> | `INITIATE` | TYPE\_NO\_CREATE\_OPTIONS | No passkey creation options are available. |
+    | `9007` | <span className="dai-mig-badge">9007</span> | `INITIATE` | TYPE\_NOT\_ALLOWED\_ERROR | Passkey operation is not allowed due to security restrictions. |
+    | `9008` | <span className="dai-mig-badge">9008</span> | `INITIATE` | TYPE\_TIMEOUT\_ERROR | The passkey operation timed out before completing. |
+    | `9009` | <span className="dai-mig-badge">9009</span> | `INITIATE` | TYPE\_CONSTRAINT\_ERROR | A constraint was violated during the passkey authentication process. |
+  </Tab>
+
+  <Tab title="Network & Connectivity">
+    | errorCode | statusCode | responseType | Message | Description |
+    | --- | --- | --- | --- | --- |
+    | `5003` | <span className="dai-mig-badge">5003</span> | `INITIATE / VERIFY / FAILED` | Failed to fetch. | Request could not be sent due to a connectivity issue. |
+    | `5005` | <span className="dai-mig-badge">5005</span> | `INITIATE / VERIFY` | Request timeout. | Server did not respond within the timeout window. Retry. |
+    | `5006` | <span className="dai-mig-badge">5006</span> | `INITIATE / VERIFY` | Failed to fetch response. | Response could not be retrieved for the request. |
+    | `9100` | <span className="dai-mig-badge">9100</span> | `INITIATE / VERIFY` | Socket timeout exception / Request Timeout. | Request failed due to a socket timeout. Retry on a stable network. |
+    | `9101` | <span className="dai-mig-badge">9101</span> | `INITIATE / VERIFY` | Network Connection Was Lost. | Connection was interrupted before the request completed. |
+    | `9102` | <span className="dai-mig-badge">9102</span> | `INITIATE / VERIFY` | DNS Lookup Failed. | Domain name could not be resolved. Check DNS settings. |
+    | `9103` | <span className="dai-mig-badge">9103</span> | `INITIATE / VERIFY` | Unknown Host Exception / Cannot Connect to Server. | Host is unknown or server is unreachable. |
+    | `9104` | <span className="dai-mig-badge">9104</span> | `INITIATE / VERIFY` | IO Exception / No Internet Connection. | I/O exception or device has no internet connection. |
+    | `9105` | <span className="dai-mig-badge">9105</span> | `INITIATE / VERIFY` | Secure Connection Failed (SSL issue). | SSL/TLS handshake failed. Check certificate configuration. |
+    | `9106` | <span className="dai-mig-badge">9106</span> | `INITIATE` | Transaction timeout. | Transaction timed out. Restart the authentication flow. |
+    | `9110` | <span className="dai-mig-badge">9110</span> | `INITIATE / VERIFY` | OTPless authentication request cancelled. | Authentication request was cancelled by the user or system. |
+  </Tab>
+
+  <Tab title="Server Errors">
+    | errorCode | statusCode | responseType | Message | Description |
+    | --- | --- | --- | --- | --- |
+    | `500` | <span className="dai-mig-badge">500</span> | `INITIATE / VERIFY / FAILED` | Something went wrong! Please try again. | An unexpected server error occurred. Retry the request. |
+    | `4001` | <span className="dai-mig-badge">4001</span> | `INITIATE` | OTPless SDK doesn’t support 2FA as of now. | Two-factor authentication is not supported. |
+    | `5900` | <span className="dai-mig-badge">5900</span> | `INITIATE` | Feature is not supported — requires iOS version X and above. | The feature requires a newer iOS version. Ask the user to update their device. |
+  </Tab>
+</Tabs>

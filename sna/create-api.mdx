@@ -1,0 +1,16 @@
+---
+title: Create API
+description: Create an auth request and obtain a requestId that links a user's identity to a future SNA flow. Called server-to-server.
+metaTitle: Create API - OTPLESS
+openapi: api-reference/75972598ef988b83991e7fae5931bb1a806a559d2f9ffb282de17d6578e00450.json POST /auth/v1/create
+---
+
+The Create API is the **first step** of the authentication flow. Your backend calls it with the user’s phone number and, in return, receives a `requestId`. By passing the phone number you are effectively generating a `requestId` bound to that identity — you then use this same `requestId` to invoke the SDK and perform the authentication on the client, and to track the result via the [Status Check API](/sna/status-check-api).
+
+<Callout kind="alert">
+  This is a **server-to-server** call. It requires your `clientId` and `clientSecret`, which must never be exposed in client-side code.
+</Callout>
+
+<Callout kind="info">
+  Either **`phoneNumber` \+ `countryCode`** or **`email`** must be provided. For SNA-only flows, use `phoneNumber` \+ `countryCode` — SNA authenticates against the SIM and requires a mobile number.
+</Callout>

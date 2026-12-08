@@ -1,0 +1,45 @@
+---
+title: Call Forwarding Check
+description: Check whether call forwarding is active on a phone number. Use as a pre-authentication risk signal for fraud prevention.
+metaTitle: Call Forwarding Check - OTPLESS
+openapi: api-reference/9f4ff880f7e6b1a8a50e8104155aed0e747e5517c5d65bb93a79014a19d83789.json POST /v1/telecom/call-forwarding-check
+---
+
+<Expandable title="Why check call forwarding?">
+  Active call forwarding can divert incoming calls — including voice OTP calls — to a device the legitimate user does not control. A number with call forwarding enabled during a sensitive flow (login, password reset, large transaction) is a common account-takeover signal.
+
+  Use this check as a pre-authentication risk layer: if forwarding is active, apply stricter verification or fall back to a non-voice channel.
+</Expandable>
+
+<Expandable title="How to interpret the response">
+  | Field | Value | Meaning |
+  | --- | --- | --- |
+  | `success` | `true` | Check completed. Use `callForwarding` for the result. |
+  | `success` | `false` | Check could not be completed (e.g. operator not supported). Inspect the `error` object. |
+  | `callForwarding` | `true` | Call forwarding is active on the number. Treat this as a risk signal. |
+  | `callForwarding` | `false` | No call forwarding detected on the number. |
+  | `callForwardingType` | `unconditional` | All calls are forwarded regardless of device state (blanket forwarding). |
+  | `callForwardingType` | `inactive` | No call forwarding is set up on the number. |
+  | `callForwardingType` | `conditional_busy` | Calls are forwarded only when the line is busy. |
+  | `callForwardingType` | `conditional_no_answer` | Calls are forwarded only when there’s no answer within the ring timeout. |
+  | `callForwardingType` | `conditional_not_reachable` | Calls are forwarded only when the device is unreachable (off, no signal, airplane mode). |
+
+  `callForwarding` is `true` for every `callForwardingType` value except `inactive` — it’s effectively derived as `callForwardingType != "inactive"`.
+
+  When `success` is `false`, `callForwarding` and `callForwardingType` are omitted.
+</Expandable>
+
+<Expandable title="What is phoneDetail?">
+  `phoneDetail` contains enriched metadata about the phone number returned alongside the forwarding result — including operator, country, line type, and time zones. All fields are omitted when not available for the given number or operator.
+
+  | Field | Type | Description |
+  | --- | --- | --- |
+  | `operator` | string | Current network operator (e.g. `JIO`, `AIRTEL`, `VI`) |
+  | `countryCode` | string | Numeric country code (e.g. `91`) |
+  | `country` | string | ISO 3166-1 alpha-2 country code (e.g. `IN`) |
+  | `type` | string | Phone line type (e.g. `MOBILE`) |
+  | `homeOperator` | string | Registered operator, which may differ from `operator` if the number is roaming or ported |
+  | `isPorted` | boolean | `true` if the number has been ported away from its home operator |
+  | `location` | string | Location string for the number’s registered area |
+  | `timeZones` | string[] | IANA time zones for the number’s registered location |
+</Expandable>
