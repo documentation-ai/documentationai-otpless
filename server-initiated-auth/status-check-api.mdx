@@ -1,0 +1,48 @@
+---
+title: Status Check API
+description: Poll the current auth status for a requestId. Returns the auth factor plus phone and device-fingerprinting detail when available.
+metaTitle: Status Check API - OTPLESS
+openapi: api-reference/05de40aa5d3abcd68ebedb51c8a6b0f7646798be256499fca18c5b6ed807df57.json GET /auth/v2/status
+---
+
+The Status Check API is the **authoritative source of truth** for the authentication flow. Your backend polls it with the `requestId` (ARID token) from the [Create API](/server-initiated-auth/create-api) to determine the final auth outcome. Poll until the `PRIMARY` factor reaches a terminal status (`SUCCESS` or `FAILED`).
+
+<Callout kind="alert">
+  This is a **server-to-server** call. It requires your `clientId` and `clientSecret` headers. Confirm a successful login based on this response — not on the SDK callback alone.
+</Callout>
+
+<Callout kind="info">
+  The `deviceFingerprinting` block is enriched **only if the OTPless Device Intelligence SDK is imported and initialized** in your client app. If it isn’t, the field is omitted from the response — the rest of the auth status is unaffected. The response examples are split accordingly: use the examples marked **with Device Intelligence** only if you have the Device Intelligence SDK.
+</Callout>
+
+<Expandable title="Interpreting the result">
+  Read the `PRIMARY` factor’s `status` in `auths[]`:
+
+  | `auths[].status` | Meaning | Action |
+  | --- | --- | --- |
+  | `PENDING` | Authentication is still in progress. | Keep polling. |
+  | `SUCCESS` | Authentication completed and the identity was verified. `verifiedTimestamp` is populated. | Log the user in and proceed with the journey. |
+  | `FAILED` | Authentication could not be completed. An `error` object with `errorCode` and `message` is present. | Show a failure / retry flow. |
+
+  Before auth is initialized you may receive an **HTTP 400** with `errorCode` `7170` (“Auth not started yet”). This is **not** terminal — if auth has been initiated, keep polling. A `7119` (“Invalid request Id”) means the `requestId` is malformed.
+
+  Poll until the `PRIMARY` factor reaches a terminal status (`SUCCESS` or `FAILED`), or until the request expires — the `expiry` you set in the [Create API](/server-initiated-auth/create-api) bounds the request’s validity.
+</Expandable>
+
+## Verification error codes
+
+When `auths[].status` is `FAILED`, inspect `auths[].error.errorCode` to determine the failure and your next step. See the full [API Error Codes](/server-initiated-auth/api-error-codes) reference for the complete list of `SP*` codes and their messages.
+
+## Polling guidance
+
+Begin polling after starting authentication on the client. Recommended strategy:
+
+| Parameter | Recommended value |
+| --- | --- |
+| Interval | 1 – 2 seconds |
+| Terminal states | `SUCCESS` or `FAILED` — stop polling immediately. |
+| Timeout | If still `PENDING` after your max attempts (bounded by `expiry`), treat as timeout and show a retry flow. |
+
+<Callout kind="info">
+  An HTTP 400 with `errorCode` `7170` is transient — it can appear briefly before auth initializes. Keep polling if auth was initiated; only `7119` indicates a malformed `requestId`.
+</Callout>

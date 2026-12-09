@@ -1,0 +1,216 @@
+---
+title: Integrate Native Truecaller SDK
+description: Step-by-step guide to enable Truecaller SSO with the OTPless React Native Headless SDK.
+metaTitle: Integrate Native Truecaller SDK - OTPLESS
+---
+
+This section shows how to integrate the **Truecaller SDK** with the **OTPless React Native Headless SDK**.
+
+<Callout kind="alert">
+  Native Truecaller SSO is supported on **Android only**. It is available in:
+
+  - **Standard** (`otpless-headless-rn`) from version **1.0.7**
+  - **Turbo RN** (`headless-sdk-turborn`)
+
+  The **Lite** package (`otpless-headless-rn-lite`) does not support Truecaller. On iOS, `initTrueCaller` returns `false`, so continue with the regular headless authentication flow.
+</Callout>
+
+## Step 1: Prerequisites
+
+1. Complete the integration steps in the [OTPless React Native Headless SDK Documentation](/frontend-sdks/app-sdks/react-native/new/headless/headless).
+2. Make sure you have asked OTPless support to enable Truecaller SSO for your app.
+
+## Step 2: Add Dependency
+
+Add the OTPless Truecaller dependency to your Android app module.
+
+```groovy meta="android/app/build.gradle"
+dependencies {
+    implementation ("io.github.otpless-tech:otpless-truecaller-sdk-impl:latest_version")
+}
+```
+
+<Callout kind="info">
+  Use the latest version of the [Otpless Truecaller SDK](https://central.sonatype.com/artifact/io.github.otpless-tech/otpless-truecaller-sdk-impl).
+</Callout>
+
+## Step 3: Create Truecaller App and Update Client Id
+
+- Register your app on the [Truecaller Developer Console](https://developer.truecaller.com).
+- Add the line below to `android/app/src/main/res/values/strings.xml`.
+- Replace `TRUECALLER_CLIENT_ID` with the client id shown on the Truecaller dashboard.
+
+```xml strings.xml
+<string name="otpless_truecaller_client_id">TRUECALLER_CLIENT_ID</string>
+```
+
+<Callout kind="info">
+  Truecaller registers an Android app by its **package name** and **SHA-1** fingerprint.
+
+  - Debug and release builds need separate registrations.
+  - For apps distributed through Google Play, use the SHA-1 of the **app signing key** from the Play Console.
+  - During development, also register your test phone numbers.
+
+  See [Generating a client ID](https://truecaller4developers.gitbook.io/truecaller-sdk/android/oauth-sdk-3.0/integration-steps/generating-client-id) in the Truecaller docs.
+</Callout>
+
+## Step 4: Create Truecaller request
+
+The request has two parts:
+
+- **scope** (top level) → The data you request from Truecaller.
+- **trueCallerRequest** → Optional settings for the Truecaller consent screen. They map to the parameters of the Truecaller SDK.
+
+<Tabs>
+  <Tab title="Standard">
+    ```typescript login_page.tsx
+    import { OtplessTruecallerRequest } from 'otpless-headless-rn';
+
+    const truecallerRequest: OtplessTruecallerRequest = {
+      scope: ['open_id', 'phone', 'profile'],
+      trueCallerRequest: {
+        heading: 'sdk_consent_heading_log_in_to',
+      },
+    };
+    ```
+  </Tab>
+
+  <Tab title="Turbo RN">
+    ```typescript login_page.tsx
+    const truecallerRequest = {
+      scope: ['open_id', 'phone', 'profile'],
+      trueCallerRequest: {
+        heading: 'sdk_consent_heading_log_in_to',
+      },
+    };
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="alert">
+  Put the consent settings inside the nested `trueCallerRequest` object. Settings placed at the top level are ignored without any error.
+</Callout>
+
+### Parameters
+
+| Parameter | Values |
+| --- | --- |
+| **scope** (top level) | `open_id`, `phone`, `profile`, `email`, `address`, `offline_access`. Defaults to `open_id`, `phone`, `profile` when empty. |
+| **footerType** | The secondary action under the button: `footer_type_skip`, `footer_type_another_mobile_no`, `footer_type_another_method`, `footer_type_manually`, `footer_type_later`. |
+| **shape** | `button_shape_rounded` or `button_shape_rectangle`. |
+| **verifyOption** | `option_verify_only_tc_users` or `option_verify_all_users`. |
+| **heading** | Heading text above the button. See `OTHeadingConsent` in `models.tsx` for the full list, e.g. `sdk_consent_heading_log_in_to`. |
+| **loginPrefixText** | Prefix text before the login button. See `OTLoginPrefixText` in `models.tsx` for the full list. |
+| **ctaText** | `cta_text_proceed`, `cta_text_continue`, `cta_text_accept`, `cta_text_confirm`. |
+| **locale** | Language plus country, such as `en-IN` or `en_IN`. A bare language such as `en` is ignored. |
+| **buttonColor** | Background color of the button, as a hex string such as `'#0087FF'`. |
+| **buttonTextColor** | Text color of the button, as a hex string such as `'#FFFFFF'`. |
+
+<Callout kind="info">
+  Pass `buttonColor` and `buttonTextColor` as hex **strings**. A number causes an error on Android.
+</Callout>
+
+## Step 5: Initialize the Truecaller SDK
+
+- Call `initTrueCaller` when you receive the `SDK_READY` response. `initialize()` finishes setting up in the background, and `initTrueCaller` returns `false` until it is done.
+- `initTrueCaller` resolves to `true` if Truecaller authentication is supported on the device.
+- If Truecaller authentication is not supported (including on iOS), continue with smart authentication.
+
+<Tabs>
+  <Tab title="Standard">
+    ```typescript login_page.tsx
+    import { useEffect, useState } from 'react';
+    import { OtplessHeadlessModule } from 'otpless-headless-rn';
+
+    const headlessModule = new OtplessHeadlessModule();
+    const [isTruecallerSupported, setTruecallerSupported] = useState(false);
+
+    useEffect(() => {
+      headlessModule.initialize("YOUR_APPID");
+      headlessModule.setResponseCallback(onHeadlessResult);
+      return () => {
+        headlessModule.clearListener();
+        headlessModule.cleanup();
+      };
+    }, []);
+    ```
+  </Tab>
+
+  <Tab title="Turbo RN">
+    ```typescript login_page.tsx
+    import { useEffect, useState } from 'react';
+    import { OtplessHeadlessSdk } from 'headless-sdk-turborn';
+
+    // OtplessHeadlessSdk is already an instance, so don't call `new` on it.
+    const headlessModule = OtplessHeadlessSdk;
+    const [isTruecallerSupported, setTruecallerSupported] = useState(false);
+
+    useEffect(() => {
+      headlessModule.initialize("YOUR_APPID");
+      headlessModule.setResponseCallback(onHeadlessResult);
+      return () => {
+        headlessModule.cleanup();
+      };
+    }, []);
+    ```
+  </Tab>
+</Tabs>
+
+Then call `initTrueCaller` from your response callback:
+
+```typescript login_page.tsx
+const onHeadlessResult = (result: any) => {
+  headlessModule.commitResponse(result);
+
+  if (result.responseType === 'SDK_READY' && result.statusCode === 200) {
+    headlessModule.initTrueCaller(truecallerRequest).then(setTruecallerSupported);
+  }
+  // ... handle the other responses
+};
+```
+
+## Step 6: Start the Truecaller SSO Flow
+
+- To start the sign-in process with Truecaller, create a request with the channel type set to `TRUE_CALLER`.
+- Call `headlessModule.start(request)`. The result is delivered to the `onHeadlessResult` callback.
+
+```typescript login_page.tsx
+const startTruecaller = () => {
+  if (isTruecallerSupported) {
+    const request = { channelType: "TRUE_CALLER" };
+    headlessModule.start(request);
+  } else {
+    // Truecaller is not available: continue with phone / OTP authentication.
+  }
+};
+```
+
+## Step 7: Handle the response
+
+A successful Truecaller sign-in returns a `ONETAP` response with the token, the same as other channels. Handle these failure responses in `onHeadlessResult`:
+
+| Response type | statusCode | errorCode | Meaning |
+| --- | --- | --- | --- |
+| `VERIFY` | `400` | `9200` | The user cancelled, or Truecaller returned an error. |
+| `INITIATE` | `400` | `9201` | The SDK hit an exception while starting Truecaller. |
+
+In both cases, continue with another sign-in method, such as phone and OTP.
+
+```typescript login_page.tsx
+case "VERIFY": {
+  if (result.statusCode === 400 && String(result.response?.errorCode) === "9200") {
+    // User cancelled or Truecaller error: fall back to phone / OTP sign-in.
+  }
+  break;
+}
+case "INITIATE": {
+  if (result.statusCode === 400 && String(result.response?.errorCode) === "9201") {
+    // SDK exception while starting Truecaller: fall back to phone / OTP sign-in.
+  }
+  break;
+}
+```
+
+# Truecaller Native Authentication Flow
+
+<Image src="https://blob-cdn.documentation.ai/org-4f1a214d-9e6d-4617-93c3-cf1b539385e3/doc-23ca55d4-5ac4-4813-88ef-6c8971d6989f/1796734744549-bd1py4yaoxt-truecaller_authentication_flow.png?fm=auto&auto=compress%2Cformat" alt="" />

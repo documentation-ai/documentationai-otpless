@@ -1,0 +1,41 @@
+---
+title: Integrating Silent Network Authentication (SNA) in iOS
+metaTitle: Integrating Silent Network Authentication (SNA) in iOS - OTPLESS
+---
+
+## Implementation
+
+- Make sure that **Silent Network Authentication** is enabled on the [OTPLESS dashboard](https://otpless.com/dashboard/customer/channels).
+- Once you have **successfully integrated OTPLESS** iOS SDK in your application, you only have to add the following line in your app’s `info.plist`:
+
+<Callout kind="tip">
+  Learn more about [**Silent Network Authentication**](/knowledge-base/sna/sna-101).
+</Callout>
+
+<CodeGroup>
+  ```xml info.plist
+  	<key>NSAllowsArbitraryLoads</key>
+  	<true/>
+  	<key>NSExceptionDomains</key>
+  	<dict>
+  		<key>80.in.safr.sekuramobile.com</key>
+  		<dict>
+  			<key>NSIncludesSubdomains</key>
+  			<true/>
+  			<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+  			<true/>
+  			<key>NSTemporaryExceptionMinimumTLSVersion</key>
+  			<string>TLSv1.1</string>
+  		</dict>
+  		<key>partnerapi.jio.com</key>
+  		<dict>
+  			<key>NSIncludesSubdomains</key>
+  			<true/>
+  			<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+  			<true/>
+  			<key>NSTemporaryExceptionMinimumTLSVersion</key>
+  			<string>TLSv1.1</string>
+  		</dict>
+  	</dict>
+  ```
+</CodeGroup>

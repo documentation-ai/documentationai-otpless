@@ -1,0 +1,16 @@
+---
+title: Verify Code
+description: This endpoint validates the code received via a Magic link / OAuth request to complete user authentication.
+metaTitle: Verify Code - OTPLESS
+openapi: api-reference/0e0c370353dd047fe02f205129d9cb6dbed826cd55e00db90839fd7a93e8d595.json POST /auth/v1/verify/code
+---
+
+<Expandable title="💡 What's authorization code?">
+  Suppose you specify [https://example.com/login](https://example.com/login) as the Redirect URI in authorize endpoint. After the user clicks the Magic Link received to his Mobile or Email, they will be redirected to:
+
+  ```html
+  https://example.com/login?code=1234abcd
+  ```
+
+  Here, 1234abcd represents the authorization code.
+</Expandable>

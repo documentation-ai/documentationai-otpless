@@ -1,0 +1,77 @@
+---
+title: SSL Pinning
+description: Enable SSL certificate pinning on the Android Headless SDK.
+metaTitle: SSL Pinning - OTPLESS
+---
+
+SSL pinning locks the SDK to a known, trusted certificate instead of trusting any certificate authority, so a compromised CA or a MITM proxy can’t intercept auth traffic.
+
+Available from `otpless-headless-sdk` **v2.0.0**. Pinning is disabled by default, so upgrading needs no code change.
+
+## Enable pinning
+
+Pass `sslKind` to `initialise` (the suspend overload — `initialize` does not take `sslKind` and always runs with pinning disabled):
+
+<CodeGroup>
+  ```kotlin Kotlin
+  import com.otpless.v2.android.sdk.dto.OtplessSslKind
+
+  lifecycleScope.launch(Dispatchers.IO) {
+      OtplessSDK.initialise(
+          APP_ID,
+          this@LoginActivity,
+          callback = this@LoginActivity::onOtplessResponse,
+          sslKind = OtplessSslKind.SslEnabled
+      )
+  }
+  ```
+</CodeGroup>
+
+## `OtplessSslKind` values
+
+| Value | Behaviour |
+| --- | --- |
+| `SslDisabled` | No certificate pinning. Default. |
+| `SslEnabled` | Certificate pinning on the OTPLESS user-auth host. |
+| `CustomSsl` | Certificate pinning against a custom pin set supplied by your app. |
+
+## Pin validation failure
+
+If pin validation fails, `OtplessSDK.start()` returns a terminal response instead of continuing the auth flow:
+
+- `responseType`: `FAILED`
+- `statusCode`: `5004`
+- `errorCode`: `"5004"`
+- `errorMessage`: `"SSL pin validation failed"`
+
+Handle `5004` like any other terminal auth failure: show a fallback or retry path. Re-initialising resets the failed state and retries the manifest load.
+
+## What gets pinned
+
+| Host | Pinned | Notes |
+| --- | --- | --- |
+| `sigma.otpless.app` | Yes | User-auth API — all initiate, verify, and status calls. |
+| SNA carrier endpoints | No | Carrier-controlled hosts. System TLS. |
+| Pin manifest CDN (`d3efyv4lemhheo.cloudfront.net`) | No | Integrity comes from the manifest’s ECDSA signature, not pinning. |
+
+<Callout kind="info">
+  Pinned traffic goes to `sigma.otpless.app`. Behind a firewall, proxy, or MDM allowlist, add `sigma.otpless.app` and `d3efyv4lemhheo.cloudfront.net`.
+</Callout>
+
+## How it works
+
+- Baseline SPKI pins ship in the SDK and install immediately on `initialise(sslKind = OtplessSslKind.SslEnabled)`.
+- A signature-verified remote manifest can refine the pin set — it can add pins, but never remove a baseline pin or introduce a new host. A cached copy is reused for up to 7 days; otherwise a fresh one is fetched and verified.
+- Pins are enforced at every TLS handshake, after system trust validation. Hosts outside the pin set pass through on system trust alone.
+- On a pin mismatch the SDK refreshes the manifest once and re-checks. If it still fails, the connection is cancelled and pinning fails closed for the rest of the process.
+- Certificate rotation needs no app update — new pins arrive via the signed manifest.
+
+## Debugging and testing
+
+- **Proxies are blocked by design.** Charles, Proxyman, and mitmproxy present their own certificate, so `SslEnabled` fails them with `5004`. Use `SslDisabled` in debug when you need to inspect traffic; keep `SslEnabled` in release.
+- **Pinning is per connection, not per request** — a reused TLS connection is checked once; a new connection is checked again.
+
+## Migration notes
+
+- No code change to upgrade to v2.0.0; add `sslKind = OtplessSslKind.SslEnabled` when you’re ready to enforce pinning.
+- Hosts reached through an `apiBaseUrl` override are not pinned — they pass through on system trust.
